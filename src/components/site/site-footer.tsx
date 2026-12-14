@@ -1,0 +1,33 @@
+import { useTranslations } from "next-intl";
+import { primaryNavigation, routes } from "@/config/routes";
+import { Link } from "@/i18n/navigation";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { BrandLogo } from "./brand-logo";
+import { LanguageSwitch } from "./header-controls";
+
+export function SiteFooter() {
+  const t = useTranslations("Footer");
+  const nav = useTranslations("Navigation");
+
+  return (
+    <footer className="site-footer">
+      <ScrollReveal className="site-container">
+        <div className="footer-main">
+          <div>
+            <BrandLogo />
+            <p>{t("description")}</p>
+          </div>
+          <nav aria-label={t("navigation")}>
+            <ul className="footer-links">
+              {primaryNavigation.map((key) => (
+                <li key={key}><Link href={routes[key]}>{nav(key)}</Link></li>
+              ))}
+              <li><LanguageSwitch /></li>
+            </ul>
+          </nav>
+        </div>
+        <p className="footer-legal">{t("copyright", { year: new Date().getFullYear() })}</p>
+      </ScrollReveal>
+    </footer>
+  );
+}

@@ -1,0 +1,240 @@
+.explore-page {
+  --home-motion: var(--motion-micro) var(--motion-ease);
+}
+
+.explore-intro {
+  padding-block: clamp(1rem, 2.5vw, 1.85rem) clamp(1.9rem, 4vw, 3.15rem);
+  border-bottom: 1px solid var(--border);
+  background: var(--secondary);
+}
+
+.explore-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  margin-block-end: clamp(1.1rem, 2vw, 1.9rem);
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.explore-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.explore-breadcrumb [aria-current] { color: var(--primary); font-weight: 600; }
+
+.explore-intro h1 {
+  max-width: 19ch;
+  color: var(--foreground);
+  font: 560 clamp(2.2rem, 5.1vw, 4.15rem)/1.04 var(--font-editorial);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.explore-intro h1::before {
+  content: "";
+  display: block;
+  width: 2.65rem;
+  height: 2px;
+  margin-block-end: 1rem;
+  background: var(--accent);
+}
+.explore-intro p {
+  max-width: 53ch;
+  margin-block: 1rem 1.45rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.explore-search {
+  display: flex;
+  gap: .5rem;
+  max-width: 43rem;
+}
+.explore-search .search-field {
+  width: auto;
+  min-width: 0;
+  flex: 1;
+  background-color: var(--surface);
+}
+.explore-search .button { min-height: 3rem; }
+
+.explore-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 3.25rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(3rem, 7vw, 6rem);
+}
+
+.explore-sidebar {
+  display: none;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+.explore-sidebar h2, .explore-sheet-heading h2 {
+  font: 600 1.35rem/1.15 var(--font-editorial);
+}
+.explore-sidebar h2 { margin-block-end: 1.25rem; }
+.explore-sheet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+}
+
+.explore-filter-form, .explore-field { display: grid; gap: .75rem; }
+.explore-field {
+  min-width: 0;
+  gap: .32rem;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+
+.explore-field :is(select, input), .explore-sort select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--border);
+  border-radius: .375rem;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.explore-field select, .explore-sort select {
+  appearance: auto;
+  cursor: pointer;
+}
+.explore-field option, .explore-sort option { background-color: var(--surface); color: var(--foreground); }
+.explore-price-range legend { margin-block-end: .35rem; font-size: .8125rem; font-weight: 600; }
+.explore-price-range > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.explore-price-range .explore-field span { color: var(--muted); font-size: .7rem; }
+.explore-filter-actions { display: grid; gap: .35rem; margin-block-start: .3rem; }
+.explore-filter-actions a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  color: var(--primary);
+  font-size: .8125rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.explore-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 1.25rem;
+  padding-block-end: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.explore-toolbar > div { min-width: 0; }
+.explore-toolbar h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.explore-toolbar p {
+  margin-block-start: .25rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.explore-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .6rem;
+  max-width: 100%;
+}
+.explore-sort { max-width: 100%; min-width: 0; }
+.explore-sort-label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.explore-sort select { width: auto; max-width: 100%; }
+
+.explore-chips, .explore-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+.explore-chips { margin-block-end: 1.25rem; }
+.explore-chips li { max-width: 100%; }
+.explore-chips a, .explore-pagination a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding-inline: .7rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: .8125rem;
+}
+.explore-chips a { border-radius: 999px; }
+.explore-chips a svg { flex: none; }
+.explore-chips .explore-clear-chip {
+  border-color: transparent;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.explore-pagination { justify-content: center; margin-block-start: 2rem; }
+.explore-pagination [aria-current] { background: var(--primary); color: var(--on-primary); }
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.explore-grid li { min-width: 0; }
+.explore-grid .course-card { height: 100%; }
+.explore-grid .course-body h3 { overflow-wrap: anywhere; }
+.explore-grid .course-instructor { display: flex; align-items: center; gap: .45rem; }
+.explore-grid .course-instructor svg { flex-shrink: 0; }
+
+.explore-empty {
+  display: grid;
+  justify-items: center;
+  padding: clamp(1.5rem, 6vw, 3.5rem) 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: .85rem;
+  background: var(--surface);
+  text-align: center;
+}
+.explore-empty > svg { color: var(--primary); margin-block-end: .75rem; }
+.explore-empty h3 { font: 600 1.55rem/1.2 var(--font-editorial); }
+.explore-empty p { margin-block: .55rem 1.15rem; color: var(--muted); }
+
+@media (min-width: 680px) {
+  .explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .explore-layout { grid-template-columns: minmax(14rem, 16rem) minmax(0, 1fr); }
+  .explore-sidebar { display: block; }
+  .explore-filter-trigger { display: none; }
+  .explore-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 559px) {
+  .explore-search { flex-direction: column; }
+  .explore-search .button { align-self: flex-start; }
+  .explore-toolbar { align-items: start; flex-direction: column; }
+  .explore-sort-label { align-items: start; flex-direction: column; gap: .2rem; }
+}

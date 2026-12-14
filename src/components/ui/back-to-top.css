@@ -1,0 +1,44 @@
+.back-to-top.icon-button {
+  --button-motion: var(--motion-button) var(--motion-ease);
+  --back-to-top-foreground: var(--surface);
+  background-color: var(--brand-forest);
+
+  --button-press-bg: color-mix(in srgb, var(--brand-forest) 84%, var(--back-to-top-foreground));
+  position: fixed;
+  right: calc(1.5rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: var(--layer-floating-control);
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  color: var(--back-to-top-foreground);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 .5rem;
+  transition: opacity var(--button-motion), translate var(--button-motion),
+    background-color var(--motion-button-hover), color var(--motion-button-hover), visibility 0s linear var(--motion-button);
+}
+
+.dark .back-to-top.icon-button {
+  --back-to-top-foreground: var(--foreground);
+  border-color: color-mix(in srgb, var(--primary) 42%, transparent);
+}
+
+.back-to-top.icon-button[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top.icon-button,
+  .back-to-top.icon-button[data-visible="true"] {
+    translate: none;
+    transition: none;
+  }
+}

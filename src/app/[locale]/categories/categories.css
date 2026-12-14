@@ -1,0 +1,225 @@
+.directory-intro {
+  padding-block: clamp(1rem, 2vw, 1.85rem) clamp(2.4rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--secondary);
+}
+
+.directory-breadcrumb ol, .directory-breadcrumb li {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.directory-breadcrumb {
+  margin-bottom: clamp(1.1rem, 2.2vw, 2rem);
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.directory-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.directory-breadcrumb [aria-current] { color: var(--primary); font-weight: 600; }
+
+.directory-hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+.directory-hero h1 {
+  max-width: 15ch;
+  color: var(--foreground);
+  font: 560 clamp(2.75rem, 6vw, 5.5rem)/1.02 var(--font-editorial);
+  letter-spacing: -.052em;
+  text-wrap: balance;
+}
+.directory-hero h1::before {
+  content: "";
+  display: block;
+  width: 2.85rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--accent);
+}
+.directory-hero p {
+  max-width: 50ch;
+  margin-top: 1rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.directory-hero-image {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1.65;
+  border-radius: .9rem 30% .9rem 19% / .9rem 43% .9rem 24%;
+  background: var(--surface);
+}
+.directory-hero-image img { object-fit: cover; object-position: center 52%; }
+
+.directory-content { padding-block: clamp(2.25rem, 5vw, 4.5rem); }
+.directory-section-heading { margin-bottom: clamp(1.2rem, 2.5vw, 2rem); }
+.directory-section-heading h2, .directory-cta h2, .directory-state :is(h1, h3) {
+  color: var(--foreground);
+  font: 560 clamp(1.9rem, 3.2vw, 3rem)/1.12 var(--font-editorial);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.directory-section-heading p, .directory-cta p, .directory-state p {
+  max-width: 60ch;
+  margin-top: .55rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.directory-featured, .directory-collection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.9rem, 1.6vw, 1.4rem);
+}
+.directory-featured > li, .directory-collection > li { min-width: 0; }
+.directory-collection-section {
+  margin-top: clamp(2.75rem, 6vw, 5.5rem);
+  padding-top: clamp(1.7rem, 3.7vw, 3rem);
+  border-top: 1px solid var(--border);
+}
+
+.directory-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--directory-card-radius, 1rem 1.6rem 1rem 1rem);
+  background: var(--surface);
+  color: var(--foreground);
+  transition: border-color var(--motion-card) var(--motion-ease);
+}
+.directory-card:focus-visible { border-color: var(--primary); }
+.directory-card-photo {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  aspect-ratio: 1.75;
+  margin: .37rem .37rem 0;
+  border-radius: .7rem 1.25rem .3rem .3rem;
+  background: var(--secondary);
+}
+.directory-card-photo img { object-fit: cover; }
+.directory-card[data-card-layout="lead"] {
+  --directory-card-radius: 1.15rem 2.5rem 1rem 1rem;
+}
+.directory-card[data-card-layout="lead"] .directory-card-photo { border-top-right-radius: 2.1rem; }
+.directory-card-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(.9rem, 1.55vw, 1.35rem);
+}
+.directory-card-count {
+  margin-bottom: .35rem;
+  color: var(--accent-text);
+  font-size: .75rem;
+  font-weight: 670;
+}
+.directory-card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.directory-card-heading h3 {
+  min-width: 0;
+  color: var(--foreground);
+  font: 600 clamp(1.2rem, 1.85vw, 1.75rem)/1.15 var(--font-editorial);
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+}
+.directory-card[data-card-layout="lead"] h3 { font-size: clamp(1.6rem, 2.8vw, 2.65rem); }
+.directory-card .category-arrow {
+  inline-size: 2rem;
+  block-size: 2rem;
+}
+.directory-card-description {
+  margin-block: .5rem .85rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.directory-card-subcategories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: auto;
+  color: var(--foreground);
+  font-size: .72rem;
+  font-weight: 540;
+}
+.directory-card-subcategories li {
+  max-width: 100%;
+  padding: .25rem .52rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+}
+
+.directory-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: clamp(2.75rem, 6vw, 5.5rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem 2.75rem 1.1rem 1.8rem;
+  background: var(--secondary);
+}
+.directory-state {
+  padding: clamp(1.35rem, 4vw, 3rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.directory-state .button { margin-top: 1rem; }
+.directory-state-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.directory-error { padding-block: 3rem 5rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .directory-card:hover { border-color: var(--primary); }
+}
+
+@media (min-width: 640px) {
+  .directory-featured, .directory-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .directory-featured > li:first-child { grid-column: 1 / -1; }
+  .directory-card[data-card-layout="lead"] .directory-card-photo { aspect-ratio: 2.15; }
+}
+
+@media (min-width: 800px) {
+  .directory-hero { grid-template-columns: minmax(0, 1.14fr) minmax(0, .96fr); }
+}
+
+@media (min-width: 960px) {
+  .directory-featured { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .directory-featured > li:first-child { grid-column: auto; grid-row: span 2; }
+  .directory-card[data-card-layout="lead"] { grid-template-rows: minmax(0, 1fr) auto; }
+  .directory-card[data-card-layout="lead"] .directory-card-photo { aspect-ratio: auto; min-height: 14rem; }
+
+  .directory-card[data-card-layout="feature"] {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+    --directory-card-radius: 1rem 1.4rem 1.45rem 1rem;
+  }
+  .directory-card[data-card-layout="feature"] .directory-card-photo {
+    aspect-ratio: auto;
+    min-height: 10rem;
+    margin: .37rem 0 .37rem .37rem;
+    border-radius: .7rem .85rem .85rem .7rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .directory-collection { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

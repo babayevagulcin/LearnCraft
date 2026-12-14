@@ -1,0 +1,73 @@
+.mascot-success {
+  --success-travel: 100%;
+  position: fixed;
+  z-index: var(--layer-floating-control);
+  width: 84px;
+  height: 84px;
+  visibility: hidden;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.mascot-success[data-placement="below"] { --success-travel: -100%; }
+
+.mascot-success .brand-mascot--success {
+  display: block;
+  width: 100%;
+  height: 100%;
+  translate: 0 10px;
+}
+
+.mascot-success[data-placement="below"] .brand-mascot--success { translate: 0 -12px; }
+
+.mascot-success-arm { transform-origin: 13px 33px; }
+.mascot-success-paw { transform-origin: 5px 24px; }
+.mascot-success-thumb { transform-origin: 4.8px 23px; }
+.mascot-success-smile { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-mascot--success { animation: lc-success-emerge var(--motion-mascot-success) var(--motion-ease) both; }
+  .brand-mascot--success .brand-mascot-head { animation: lc-success-nod var(--motion-mascot-success) var(--motion-ease) both; }
+  .mascot-success[data-placement="below"] .brand-mascot--success { translate: 0 -12px; }
+
+.mascot-success-arm { animation: lc-success-raise var(--motion-mascot-success) var(--motion-ease) both; }
+  .mascot-success-paw { animation: lc-success-wrist var(--motion-mascot-success) var(--motion-ease) both; }
+  .mascot-success-thumb { animation: lc-success-thumb var(--motion-mascot-success) var(--motion-ease) both; }
+  .mascot-success-smile { animation: lc-success-smile var(--motion-mascot-success) var(--motion-ease) both; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-success { display: none; }
+}
+
+@keyframes lc-success-emerge {
+  0%, 100% { transform: translateY(var(--success-travel)); opacity: 0; }
+  22%, 80% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes lc-success-raise {
+  0%, 21%, 78%, 100% { transform: rotate(-65deg); }
+  40%, 66% { transform: rotate(0deg); }
+}
+
+@keyframes lc-success-wrist {
+  0%, 22%, 76%, 100% { transform: rotate(-35deg); }
+  41%, 65% { transform: rotate(0deg); }
+}
+
+@keyframes lc-success-thumb {
+  0%, 38%, 72%, 100% { transform: rotate(32deg) scale(.45); }
+  49%, 63% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes lc-success-nod {
+  0%, 22%, 77%, 100% { transform: none; }
+  42% { transform: rotate(-5deg); }
+  56% { transform: translateY(1.3px) rotate(6deg); }
+  67% { transform: rotate(-2deg); }
+}
+
+@keyframes lc-success-smile {
+  0%, 18%, 80%, 100% { opacity: 0; }
+  32%, 72% { opacity: 1; }
+}

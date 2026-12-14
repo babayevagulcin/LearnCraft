@@ -1,0 +1,70 @@
+.button {
+  --button-border: transparent;
+  --button-press-bg: color-mix(in srgb, var(--cta-dark) 88%, var(--cta-light));
+  background-color: var(--cta-dark);
+  color: var(--cta-light);
+  border-color: var(--button-border);
+}
+
+:is(.button, .icon-button, .favorite-button) {
+  transition: background-color var(--motion-button-hover), color var(--motion-button-hover);
+}
+
+
+.button-outline { --button-border: var(--border); }
+
+.button-cta {
+  --button-border: var(--cta-dark);
+  border-width: 1px;
+  border-style: solid;
+  padding-inline: calc(1rem - 1px);
+}
+
+
+.icon-button { border-color: var(--foreground); }
+
+:is(.section-link, .button-text) { padding-inline-end: .5rem; }
+
+.button-arrow { flex-shrink: 0; }
+.favorite-button svg {
+  fill: transparent;
+  transition: fill var(--motion-micro) var(--motion-ease);
+}
+.favorite-button[aria-pressed="true"] svg { fill: currentColor; }
+
+:is(.button, .icon-button, .favorite-button):not(:disabled, [aria-disabled="true"], [aria-busy="true"]):active {
+  background-color: var(--button-press-bg, var(--secondary));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover {
+    background-color: var(--cta-light);
+    color: var(--cta-dark);
+    border-color: var(--button-border);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button > .button-arrow,
+  .section-link > .button-arrow,
+  .button-text > .button-arrow {
+    transition: transform var(--motion-button-hover);
+  }
+
+  .button:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover > .button-arrow,
+  .section-link:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover > .button-arrow,
+  .button-text:not(:disabled, [aria-disabled="true"], [aria-busy="true"]):hover > .button-arrow {
+    transform: translateX(5px);
+  }
+}
+
+:is(.button, .button-text, .icon-button, .favorite-button):is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: .68;
+}
+
+:is(.button, .button-text, .icon-button, .favorite-button)[aria-busy="true"] { cursor: progress; }
+
+:is(.button, .button-text, .icon-button, .favorite-button):is(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+  transition: none;
+}
