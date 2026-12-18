@@ -102,7 +102,6 @@
   },
   "Site": {
     "demoTitle": "Sınaq demosu",
-    "demoNotice": "Sınaq demosu · Nümunə elanlar yalnız təqdimat üçündür.",
     "title": "LearnCraft — Azərbaycanda yaradıcılıq təlimləri",
     "description": "Azərbaycanda yaradıcılıq kursları və praktiki seminarlar tap.",
     "skip": "Əsas məzmuna keç",
@@ -534,6 +533,7 @@
     "cta": "Təlimini yerləşdir"
   },
   "Footer": {
+    "demoNotice": "Təqdimat versiyası · Nümunə məlumatlar",
     "description": "Azərbaycanda yaradıcılıq təlimlərini və seminarları kəşf et.",
     "navigation": "Alt hissə naviqasiyası",
     "copyright": "© {year} LearnCraft. Bütün hüquqlar qorunur."

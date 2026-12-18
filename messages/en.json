@@ -102,7 +102,6 @@
   },
   "Site": {
     "demoTitle": "Development demo",
-    "demoNotice": "Development demo · Fictional listings for presentation only.",
     "title": "LearnCraft — Creative courses in Azerbaijan",
     "description": "Find creative courses and hands-on workshops in Azerbaijan.",
     "skip": "Skip to main content",
@@ -534,6 +533,7 @@
     "cta": "List your course"
   },
   "Footer": {
+    "demoNotice": "Presentation version · Sample data",
     "description": "Discover creative courses and hands-on workshops in Azerbaijan.",
     "navigation": "Footer navigation",
     "copyright": "© {year} LearnCraft. All rights reserved."

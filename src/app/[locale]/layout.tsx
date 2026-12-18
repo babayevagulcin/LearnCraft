@@ -62,11 +62,10 @@ export default async function LocaleLayout({
             <FavoriteProvider enabled={Boolean(developmentAuthConfig()) && catalogMode() === "hosted"}>
               <SiteHeader />
               <main id="main-content" tabIndex={-1}>
-                {demo && <p className="bg-secondary px-4 py-2 text-center text-sm text-foreground">{t("demoNotice")}</p>}
                 {children}
               </main>
             </FavoriteProvider>
-            <SiteFooter />
+            <SiteFooter showPresentationNotice={demo} />
             <div className="floating-controls">
               <BackToTop />
               {process.env.NODE_ENV !== "production" && <AssistantChat />}
