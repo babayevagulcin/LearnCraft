@@ -3,6 +3,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { WorkshopCard } from "@/components/home/workshops";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { routes } from "@/config/routes";
+import type { CatalogReference, WorkshopView } from "@/lib/supabase/catalog-runtime";
 import type { WorkshopListing } from "@/data/workshop-events";
 import { Link } from "@/i18n/navigation";
 import { quickDates, workshopTimeZone } from "@/lib/workshop-calendar";
@@ -13,22 +14,23 @@ import { WorkshopFilters, WorkshopHiddenFields } from "./workshop-filters";
 type ProgramProps = {
   action: string;
   query: WorkshopQuery;
-  featured?: WorkshopListing;
-  listings: readonly WorkshopListing[];
+  featured?: WorkshopListing | WorkshopView;
+  reference?: CatalogReference;
+  listings: readonly (WorkshopListing | WorkshopView)[];
   total: number;
   pageCount: number;
   hasProgram: boolean;
 };
 
-export function WorkshopProgram({ action, query, featured, listings, total, pageCount, hasProgram }: ProgramProps) {
+export function WorkshopProgram({ action, query, featured, listings, total, pageCount, hasProgram, reference }: ProgramProps) {
   const t = useTranslations("WorkshopEvents");
   const nav = useTranslations("Navigation");
   const f = useFormatter();
   const filterCount = workshopFilterKeys.filter((key) => query[key] !== undefined).length;
   const controlsKey = JSON.stringify(workshopParams({ ...query, page: 1 }));
-  const fields = <WorkshopFilters key={controlsKey} action={action} query={query} />;
+  const fields = <WorkshopFilters key={controlsKey} action={action} query={query} reference={reference} />;
   const isPast = query.view === "past";
-  const groups = new Map<string, WorkshopListing[]>();
+  const groups = new Map<string, (WorkshopListing | WorkshopView)[]>();
   for (const item of listings) {
     const group = query.sort === "priceLow" || query.sort === "priceHigh" ? "" : item.date.slice(0, 7);
     const groupItems = groups.get(group);
@@ -149,7 +151,7 @@ export function WorkshopProgram({ action, query, featured, listings, total, page
             <h2 id="event-cta-title">{t("ctaTitle")}</h2>
             <p>{t("ctaDescription")}</p>
           </div>
-          <Link className="button button-cta" href={routes.signIn}>{t("ctaAction")} <ArrowRight className="button-arrow" size={17} aria-hidden="true" /></Link>
+          <Link className="button button-cta" href={routes.instructorApply}>{t("ctaAction")} <ArrowRight className="button-arrow" size={17} aria-hidden="true" /></Link>
         </ScrollReveal>
       </div>
     </div>

@@ -7,7 +7,16 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:test": "tsx scripts/test-database.ts",
+    "db:test:admin": "tsx scripts/test-admin-workflow.ts",
+    "db:test:local": "tsx scripts/test-local-supabase.ts",
+    "db:test:hosted-dev": "tsx scripts/test-hosted-development-supabase.ts",
+    "db:seed:hosted-dev:sql": "tsx scripts/export-hosted-development-seed.ts",
+    "db:test:target-guard": "tsx --test scripts/test-development-target.ts",
+    "db:types": "tsx scripts/generate-database-types.ts",
+    "db:types:check": "tsx scripts/generate-database-types.ts --check",
+    "db:seed:local": "tsx scripts/seed-local.ts"
   },
   "engines": {
     "node": ">=22.13.0"
@@ -16,6 +25,8 @@
     "@fontsource-variable/inter": "^5.2.6",
     "@fontsource-variable/playfair-display": "^5.2.6",
     "@radix-ui/react-dialog": "^1.1.15",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "lucide-react": "^0.577.0",
     "next": "^16.2.0",
     "next-intl": "^4.8.0",
@@ -24,6 +35,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.4.6",
     "@tailwindcss/postcss": "4.2.2",
     "@types/node": "^20.0.0",
     "@types/react": "^19.0.0",
@@ -31,6 +43,7 @@
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.2.0",
     "tailwindcss": "4.2.2",
+    "tsx": "^4.23.16",
     "typescript": "~5.9.0"
   }
 }

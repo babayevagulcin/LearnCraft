@@ -2,8 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { routes } from "@/config/routes";
-import { Link } from "@/i18n/navigation";
+import { AccountLink } from "./account-link";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "../ui/sheet";
 import { BrandLogo } from "./brand-logo";
 import { PrimaryNavigation } from "./primary-navigation";
@@ -31,9 +30,7 @@ export function MobileNavigation() {
           </div>
           <PrimaryNavigation inDrawer />
           <SheetClose asChild>
-            <Link className="button button-primary" href={routes.signIn}>
-              {t("signIn")}
-            </Link>
+            <AccountLink className="button button-primary" />
           </SheetClose>
         </SheetContent>
       </Sheet>

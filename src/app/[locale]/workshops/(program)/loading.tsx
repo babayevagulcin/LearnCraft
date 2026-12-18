@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import "./workshops.css";
+import "../workshops.css";
 
 export default function LoadingWorkshops() {
   const t = useTranslations("WorkshopEvents");

@@ -1,0 +1,57 @@
+@layer components {
+  .about-page { padding-block: clamp(1.75rem, 5vw, 4.5rem) clamp(3rem, 7vw, 6rem); }
+  .about-hero, .about-people {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.4rem, 4vw, 4rem);
+  }
+  .about-page h1, .about-page h2, .about-page h3 {
+    font-family: var(--font-editorial);
+    font-weight: 550;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .about-page h1 {
+    max-inline-size: 13ch;
+    margin-block: .75rem 1rem;
+    font-size: clamp(2.45rem, 5vw, 5.2rem);
+  }
+  .about-page h2 { font-size: clamp(1.65rem, 3.2vw, 2.85rem); }
+  .about-page h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+  .about-page p:not(.editorial-label) { max-inline-size: 55ch; color: var(--muted); line-height: 1.65; }
+  .about-page .editorial-label { color: var(--accent-text); font-size: .73rem; font-weight: 700; line-height: 1.45; }
+  .about-intro { font-size: clamp(1rem, 1.5vw, 1.15rem); margin-block-end: 1.3rem; }
+  .about-hero-image, .about-people-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--secondary);
+  }
+  .about-hero-image { aspect-ratio: 1.48; border-radius: .5rem clamp(2rem, 6vw, 5rem) .5rem 1.1rem; }
+  .about-people-image { aspect-ratio: 1.35; border-radius: 2.75rem .5rem .5rem .5rem; }
+  .about-hero-image img, .about-people-image img { object-fit: cover; }
+  .about-purpose {
+    margin-block-start: clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(1.55rem, 4vw, 3.4rem);
+    background: var(--secondary);
+  }
+  .about-purpose-grid, .about-process ol { display: grid; gap: clamp(1.2rem, 3vw, 3rem); }
+  .about-purpose-grid p { margin-block-start: .65rem; }
+  .about-process { padding-block: clamp(2rem, 5.5vw, 4.5rem); }
+  .about-process ol { margin-block-start: 1.35rem; }
+  .about-process li { border-block-start: 1px solid var(--border); padding-block-start: 1rem; }
+  .about-process li > svg { color: var(--accent-text); margin-block-end: .65rem; }
+  .about-process li > p, .about-people-copy p { margin-block-start: .45rem; }
+  .about-people-copy > div { margin-block-start: 1rem; }
+  .about-people-copy .section-link { min-block-size: 2.75rem; }
+  .about-people-copy > .button { margin-block-start: 1rem; }
+
+  @media (min-width: 620px) {
+    .about-purpose-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-process ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 768px) {
+    .about-hero { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); }
+    .about-people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-people-image { aspect-ratio: 1.12; }
+  }
+}

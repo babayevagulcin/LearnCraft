@@ -1,0 +1,101 @@
+:is(.desktop-nav a, .footer-links a) {
+  transition: color var(--motion-interaction);
+}
+
+.footer-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  position: relative;
+}
+
+:is(.desktop-nav a, .footer-links a)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background-color: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-interaction), background-color var(--motion-interaction);
+}
+
+.footer-links a::after { bottom: .5rem; height: 1px; }
+.desktop-nav a[aria-current] { color: var(--primary); font-weight: 600; }
+.desktop-nav a[aria-current]::after,
+:is(.desktop-nav a, .footer-links a):focus-visible::after { transform: scaleX(1); }
+
+:is(.category-card, .directory-card, .course-card, .workshop-card, .event-card, .instructor-card) {
+  transition: border-color var(--motion-card) var(--motion-ease), background-color var(--motion-interaction);
+}
+
+:is(.category-card, .directory-card, .course-card, .workshop-card, .event-card, .instructor-card):has(:focus-visible) {
+  border-color: var(--primary);
+}
+
+.category-arrow { overflow: clip; }
+:is(.category-card, .directory-card):focus-visible .category-arrow,
+:is(.workshop-card, .event-card):has(a:focus-visible) .category-arrow {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.category-arrow > svg,
+.event-program-jump > svg { transition: transform var(--motion-button-hover); }
+
+:is(.search-field, select, textarea, input:not([type="hidden"], [type="checkbox"], [type="search"]),
+  .course-gallery-cover, .course-gallery-thumbnails button) {
+  transition: border-color var(--motion-interaction), background-color var(--motion-interaction);
+}
+
+:is(.explore-chips, .explore-pagination, .event-quick-dates, .event-pagination,
+  .category-detail-pagination, .category-detail-subcategories) a {
+  transition: background-color var(--motion-interaction), border-color var(--motion-interaction), color var(--motion-interaction);
+}
+
+:is(.event-desktop-filters, .course-module) > summary {
+  border-radius: inherit;
+  transition: background-color var(--motion-interaction);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.desktop-nav a, .footer-links a):hover { color: var(--primary); }
+  :is(.desktop-nav a, .footer-links a):hover::after { transform: scaleX(1); }
+  .drawer-nav a:hover { background-color: var(--secondary); color: var(--primary); }
+
+  :is(.course-link, .event-card-title, .workshop-link, .instructor-link, .course-breadcrumb a,
+    .category-detail-breadcrumb a, .event-breadcrumb a, .explore-breadcrumb a,
+    .course-report, .event-text-link, .event-filter-actions > a, .explore-filter-actions > a):where(:not(.button)):hover {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  :is(.category-card, .directory-card, .course-card, .workshop-card, .event-card, .instructor-card):hover {
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+  }
+
+  :is(.explore-chips, .explore-pagination, .event-quick-dates, .event-pagination,
+    .category-detail-pagination, .category-detail-subcategories) a:not([aria-current]):hover {
+    background-color: var(--secondary);
+    border-color: var(--primary);
+  }
+
+  .search-field:hover,
+  :is(select, textarea, input:not([type="hidden"], [type="checkbox"], [type="search"])):not(:disabled, [aria-invalid="true"]):hover,
+  .course-gallery-thumbnails button:hover {
+    border-color: var(--primary);
+  }
+
+  :is(.event-desktop-filters, .course-module) > summary:hover { background-color: var(--secondary); }
+  .course-gallery-cover:hover > span { background-color: var(--secondary); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.category-card, .directory-card):hover .category-arrow > svg,
+  :is(.workshop-card, .event-card):has(a:hover) .category-arrow > svg {
+    transform: translate(2px, -2px);
+  }
+
+  .event-program-jump:hover > svg { transform: translateY(3px); }
+}

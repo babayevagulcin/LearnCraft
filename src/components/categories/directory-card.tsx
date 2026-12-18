@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { routes } from "@/config/routes";
+import type { CategoryView } from "@/lib/supabase/catalog-runtime";
 import type { CatalogCategory } from "@/data/categories";
 import { Link } from "@/i18n/navigation";
 
@@ -12,7 +13,7 @@ const coverSizes = {
 };
 
 type DirectoryCardProps = {
-  category: CatalogCategory;
+  category: CatalogCategory | CategoryView;
   count: number;
   layout: keyof typeof coverSizes;
 };
@@ -20,7 +21,8 @@ type DirectoryCardProps = {
 export function DirectoryCard({ category, count, layout }: DirectoryCardProps) {
   const t = useTranslations("CategoryDirectory");
   const children = useTranslations("Explore.subcategories");
-  const { id, slug, image, subcategories } = category;
+  const { id, slug, image } = category;
+  const items = "name" in category ? category.subcategories : category.subcategories.map((sub) => ({ id: sub, name: children(sub) }));
   const titleId = `directory-${layout}-${id}-title`;
   const countId = `directory-${layout}-${id}-count`;
 
@@ -39,12 +41,12 @@ export function DirectoryCard({ category, count, layout }: DirectoryCardProps) {
       <div className="directory-card-content">
         <p className="directory-card-count" id={countId}>{t("listingCount", { count })}</p>
         <div className="directory-card-heading">
-          <h3 id={titleId}>{t(`categories.${id}.name`)}</h3>
+          <h3 id={titleId}>{"name" in category ? category.name : t(`categories.${category.id}.name`)}</h3>
           <span className="category-arrow" aria-hidden="true"><ArrowUpRight size={17} /></span>
         </div>
-        <p className="directory-card-description">{t(`categories.${id}.description`)}</p>
+        <p className="directory-card-description">{"description" in category ? category.description : t(`categories.${category.id}.description`)}</p>
         <ul className="directory-card-subcategories" aria-label={t("subcategories")}>
-          {subcategories.slice(0, 2).map((subcategory) => <li key={subcategory}>{children(subcategory)}</li>)}
+          {items.slice(0, 2).map((item) => <li key={item.id}>{item.name}</li>)}
         </ul>
       </div>
     </Link>

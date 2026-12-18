@@ -1,0 +1,59 @@
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+  max-width: 1080px;
+  padding-block: clamp(32px, 6vw, 88px);
+}
+
+.auth-panel {
+  min-width: 0;
+  width: 100%;
+  max-width: 515px;
+  margin-inline: auto;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.auth-panel h1 {
+  font-family: var(--font-editorial, "Playfair Display Variable", Georgia, serif);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  margin-block-end: 12px;
+}
+
+.auth-description, .auth-hint { color: var(--muted); }
+.auth-hint { font-size: .875rem; margin-block-start: -6px; }
+.auth-form, .auth-google, .auth-links { display: grid; gap: 14px; margin-block-start: 20px; }
+.auth-form label { display: grid; gap: 7px; font-weight: 550; min-width: 0; }
+.auth-form input {
+  width: 100%;
+  min-height: 46px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--background);
+  font: inherit;
+}
+.auth-form input:focus { border-color: var(--primary); }
+.auth-form input[aria-invalid="true"] { border-color: var(--accent-text); }
+.auth-panel .auth-submit { min-height: 46px; width: 100%; }
+.auth-links { gap: 2px; }
+.auth-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.auth-notice { margin-block-start: 12px; padding: 10px 12px; border-inline-start: 2px solid var(--primary); background: var(--background); }
+.auth-error { border-inline-start-color: var(--accent-text); }
+.auth-photo { display: none; }
+.auth-account { max-width: 620px; }
+.auth-roles { display: flex; gap: 8px; flex-wrap: wrap; margin-block-start: 20px; padding: 0; list-style: none; }
+.auth-roles li { padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px; color: var(--primary); }
+
+@media (min-width: 760px) {
+  .auth-shell:has(.auth-photo) { grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); }
+  .auth-photo { display: block; position: relative; min-height: 380px; height: 100%; max-height: 600px; overflow: hidden; border-radius: 48% 12px 45% 12px; }
+  .auth-photo img { object-fit: cover; }
+}

@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { categoryCatalog, type CatalogCategory } from "@/data/categories";
 import { courseCities, courseFormats, courseLanguages, courseLevels, instructorTypes, subcategories } from "@/data/explore";
+import type { CatalogReference } from "@/lib/supabase/catalog-runtime";
 import { Link } from "@/i18n/navigation";
 import { exploreHref, exploreParams, filterKeys, paymentOptions, type ExploreQuery, type SelectFilter } from "@/lib/explore-query";
 
@@ -12,15 +13,15 @@ function useCategoryFilterName() {
   return (category: CatalogCategory) => category.onHome ? home(category.id) : directory(`${category.id}.name`);
 }
 
-export function useExploreChoices() {
+export function useExploreChoices(reference?: CatalogReference) {
   const t = useTranslations("Explore");
   const courses = useTranslations("Courses");
   const categoryName = useCategoryFilterName();
 
   return {
-    category: categoryCatalog.map((category) => ({ value: category.slug, label: categoryName(category) })),
-    subcategory: categoryCatalog.flatMap(({ id }) => subcategories[id].map((value) => ({ value, label: t(`subcategories.${value}`) }))),
-    city: courseCities.map((value) => ({ value, label: courses(value) })),
+    category: reference?.categories.map(({ slug, name }) => ({ value: slug, label: name })) ?? categoryCatalog.map((category) => ({ value: category.slug, label: categoryName(category) })),
+    subcategory: reference?.categories.flatMap(({ subcategories }) => subcategories.map(({ id, name }) => ({ value: id, label: name }))) ?? categoryCatalog.flatMap(({ id }) => subcategories[id].map((value) => ({ value, label: t(`subcategories.${value}`) }))),
+    city: reference?.cities ?? courseCities.map((value) => ({ value, label: courses(value) })),
     format: courseFormats.map((value) => ({ value, label: t(value) })),
     level: courseLevels.map((value) => ({ value, label: courses(value) })),
     payment: paymentOptions.map((value) => ({ value, label: value === "free" ? courses(value) : t(value) })),
@@ -39,9 +40,10 @@ type FilterFormProps = {
   action: string;
   query: ExploreQuery;
   choices: ReturnType<typeof useExploreChoices>;
+  reference?: CatalogReference;
 };
 
-export function ExploreFilterForm({ action, query, choices }: FilterFormProps) {
+export function ExploreFilterForm({ action, query, choices, reference }: FilterFormProps) {
   const t = useTranslations("Explore");
   const categoryName = useCategoryFilterName();
   const active = filterKeys.some((key) => query[key] !== undefined);
@@ -54,7 +56,11 @@ export function ExploreFilterForm({ action, query, choices }: FilterFormProps) {
         <span>{t(`filter.${name}`)}</span>
         <select name={name} defaultValue={query[name] ?? ""}>
           <option value="">{t("any")}</option>
-          {name === "subcategory" ? categoryCatalog.map((category) => (
+          {name === "subcategory" && reference ? reference.categories.map((category) => (
+            <optgroup key={category.id} label={category.name}>
+              {category.subcategories.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+            </optgroup>
+          )) : name === "subcategory" ? categoryCatalog.map((category) => (
             <optgroup key={category.id} label={categoryName(category)}>
               {category.subcategories.map((value) => <option key={value} value={value}>{t(`subcategories.${value}`)}</option>)}
             </optgroup>

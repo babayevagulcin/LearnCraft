@@ -201,7 +201,7 @@
 }
 .event-sort { max-width: 100%; }
 .event-sort-label { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; color: var(--muted); font-size: .8125rem; }
-.event-field :is(select, input), .event-sort select {
+.event-field input {
   width: 100%;
   min-width: 0;
   min-height: 2.75rem;
@@ -212,7 +212,6 @@
   color: var(--foreground);
   font-size: .875rem;
 }
-.event-field select, .event-sort select { appearance: auto; }
 .event-sort select { width: auto; max-width: 100%; }
 .event-quick-dates, .event-pagination {
   display: flex;

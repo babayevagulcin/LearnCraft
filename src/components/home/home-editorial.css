@@ -245,15 +245,6 @@
 .motion-stagger > :nth-child(3) { --motion-step: 2; }
 .motion-stagger > :nth-child(4) { --motion-step: 3; }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-page .instructor-card:hover { border-color: var(--primary); }
-}
-
-.home-page :is(.workshop-card:has(:focus-visible), .category-card:focus-visible) .category-arrow {
-  background-color: var(--primary);
-  border-color: var(--primary);
-  color: var(--on-primary);
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .hero .motion-fade-in { animation: lc-fade-in var(--motion-section) var(--motion-ease) both; }

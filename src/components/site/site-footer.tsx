@@ -8,6 +8,7 @@ import { LanguageSwitch } from "./header-controls";
 export function SiteFooter() {
   const t = useTranslations("Footer");
   const nav = useTranslations("Navigation");
+  const contact = useTranslations("Contact");
 
   return (
     <footer className="site-footer">
@@ -22,6 +23,7 @@ export function SiteFooter() {
               {primaryNavigation.map((key) => (
                 <li key={key}><Link href={routes[key]}>{nav(key)}</Link></li>
               ))}
+              <li><Link href={routes.contact}>{contact("title")}</Link></li>
               <li><LanguageSwitch /></li>
             </ul>
           </nav>

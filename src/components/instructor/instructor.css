@@ -1,0 +1,19 @@
+.instructor-dashboard { max-width: 1040px; padding-block: clamp(28px, 6vw, 72px); }
+.instructor-heading, .instructor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.instructor-heading { justify-content: space-between; margin-block-end: 20px; }
+.instructor-heading h1, .instructor-preview h3 { font: 600 clamp(28px, 5vw, 44px)/1.15 var(--font-editorial); }
+.instructor-fields, .instructor-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px; }
+.instructor-stats div, .instructor-copy { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.instructor-stats dd { font-size: 1.75rem; color: var(--primary); font-variant-numeric: tabular-nums; }
+.instructor-copy legend { padding-inline: 6px; }
+.instructor-copy label, .instructor-copy details { margin-block: 8px; }
+.auth-form textarea { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--background); }
+.instructor-languages { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.instructor-languages label { display: flex; align-items: center; min-height: 44px; }
+.instructor-languages input { min-height: 0; width: auto; margin-inline-end: 6px; }
+.instructor-actions, .instructor-subheading, .instructor-preview, .instructor-dashboard .learner-items { margin-block-start: 16px; }
+.instructor-preview p, .instructor-preview ul { margin-block: 12px; white-space: pre-line; }
+.instructor-media { display: flex; flex-wrap: wrap; gap: 12px; }
+.instructor-media img { object-fit: cover; border-radius: 7px; max-width: 100%; }
+.instructor-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.instructor-dashboard .button { min-height: 44px; }

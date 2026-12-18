@@ -10,7 +10,7 @@ const icons = {
   learners: GraduationCap,
 };
 
-export function StatisticItem({ statistic }: { statistic: Statistic }) {
+export function StatisticItem({ statistic, exact = false }: { statistic: Statistic; exact?: boolean }) {
   const t = useTranslations("Statistics");
   const { number } = useFormatter();
   const Icon = icons[statistic.id];
@@ -22,8 +22,8 @@ export function StatisticItem({ statistic }: { statistic: Statistic }) {
         {t(statistic.id)}
       </dt>
       <dd className="statistic-value">
-        <span className="sr-only">{t("atLeast", { count: statistic.value })}</span>
-        <AnimatedCounter value={statistic.value} formattedValue={number(statistic.value)} />
+        <span className="sr-only">{exact ? number(statistic.value) : t("atLeast", { count: statistic.value })}</span>
+        <AnimatedCounter value={statistic.value} formattedValue={number(statistic.value)} exact={exact} />
       </dd>
     </div>
   );

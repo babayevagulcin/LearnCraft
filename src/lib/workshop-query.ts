@@ -1,7 +1,7 @@
 import { routes } from "@/config/routes";
 import { categoryCatalog } from "@/data/categories";
 import { type WorkshopListing } from "@/data/workshop-events";
-import { parseExploreQuery, type RawExploreQuery } from "./explore-query";
+import { parseExploreQuery, type RawExploreQuery, type CatalogQueryOptions } from "./explore-query";
 import { quickDates, quickDateRange, validCalendarDate, type QuickDate } from "./workshop-calendar";
 
 export const workshopSorts = ["soonest", "latest", "priceLow", "priceHigh"] as const;
@@ -16,8 +16,8 @@ export type WorkshopQuery = Partial<Record<WorkshopFilter | "q" | "workshop", st
   page: number;
 };
 
-export function parseWorkshopQuery(raw: RawExploreQuery): WorkshopQuery {
-  const base = parseExploreQuery(raw);
+export function parseWorkshopQuery(raw: RawExploreQuery, options?: CatalogQueryOptions): WorkshopQuery {
+  const base = parseExploreQuery(raw, options);
   const value = (key: string) => Array.isArray(raw[key]) ? raw[key][0] : raw[key];
   const from = validCalendarDate(value("from"));
   const to = validCalendarDate(value("to"));

@@ -33,7 +33,9 @@ function price(value: string | undefined) {
   return String(Number(trimmed));
 }
 
-export function parseExploreQuery(raw: RawExploreQuery): ExploreQuery {
+export type CatalogQueryOptions = Partial<Record<SelectFilter, readonly string[]>>;
+
+export function parseExploreQuery(raw: RawExploreQuery, options?: CatalogQueryOptions): ExploreQuery {
   const query: ExploreQuery = {
     q: first(raw.q)?.trim().slice(0, 120) || undefined,
     sort: sorts.find((option) => option === first(raw.sort)) ?? "newest",
@@ -44,7 +46,7 @@ export function parseExploreQuery(raw: RawExploreQuery): ExploreQuery {
 
   for (const key of selectFilters) {
     const value = first(raw[key]);
-    query[key] = filterOptions[key].find((option) => option === value);
+    query[key] = (options?.[key] ?? filterOptions[key]).find((option) => option === value);
   }
   query.minPrice = price(first(raw.minPrice));
   query.maxPrice = price(first(raw.maxPrice));

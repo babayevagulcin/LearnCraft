@@ -9,6 +9,7 @@ import { exploreListings } from "@/data/explore";
 import { getPathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { exploreHref, explorePageSize, matchesFilters, matchesSearch, parseExploreQuery, sortListings, type RawExploreQuery } from "@/lib/explore-query";
+import { catalogQueryOptions, catalogReference, courseFilters, courseView, developmentCatalog, developmentCatalogEnabled } from "@/lib/supabase/catalog-runtime";
 import "@/components/ui/scroll-reveal.css";
 import "./explore.css";
 
@@ -31,6 +32,25 @@ export default async function ExplorePage({ params, searchParams }: ExploreProps
   const [{ locale }, rawQuery] = await Promise.all([params, searchParams]);
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+
+  if (developmentCatalogEnabled()) {
+    const [repository, reference] = await Promise.all([developmentCatalog(), catalogReference(locale)]);
+    const query = parseExploreQuery(rawQuery, catalogQueryOptions(reference));
+    const filter = courseFilters(query, locale);
+    const result = await repository.browse({ ...filter, limit: explorePageSize, offset: (query.page - 1) * explorePageSize });
+    const pageCount = Math.max(1, Math.ceil(result.total / explorePageSize));
+    if (query.page > pageCount) redirect(getPathname({ locale, href: exploreHref({ ...query, page: pageCount }) }));
+    const [listings, unfiltered] = await Promise.all([
+      Promise.all(result.listings.map((row) => courseView(row, reference))),
+      query.q && !result.total ? repository.browse({ locale, kind: "course", query: query.q, limit: 1 }) : null,
+    ]);
+
+    return <>
+      <ExploreCatalog action={getPathname({ locale, href: routes.explore })} query={query} listings={listings}
+        total={result.total} pageCount={pageCount} searchHasMatches={Boolean(result.total || unfiltered?.total)} reference={reference} />
+      <ScrollRevealObserver selector=".site-footer [data-scroll-reveal]" />
+    </>;
+  }
 
   const query = parseExploreQuery(rawQuery);
   let matches = exploreListings;

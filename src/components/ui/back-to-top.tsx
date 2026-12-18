@@ -17,20 +17,21 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    let pastThreshold = false;
-
     function updateVisibility() {
       const next = window.scrollY > revealOffset;
-      if (next === pastThreshold) return;
-
       if (!next && document.activeElement === linkRef.current) focusNavbar();
-      pastThreshold = next;
       setVisible(next);
     }
 
     updateVisibility();
     window.addEventListener("scroll", updateVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", updateVisibility);
+    window.addEventListener("pageshow", updateVisibility);
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("pageshow", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
   }, []);
 
   function scrollToTop(event: MouseEvent<HTMLAnchorElement>) {

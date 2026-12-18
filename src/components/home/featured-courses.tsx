@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
 import { routes } from "@/config/routes";
-import { featuredCourses } from "@/data/home";
+import type { CourseView } from "@/lib/supabase/catalog-runtime";
+import { featuredCourses, type Course } from "@/data/home";
 import { StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { CourseCard } from "./course-card";
 import { SectionHeading } from "./section-heading";
 
-export function FeaturedCourses() {
+export function FeaturedCourses({ listings = featuredCourses }: { listings?: readonly (Course | CourseView)[] }) {
   const t = useTranslations("Courses");
 
   return (
@@ -19,7 +20,7 @@ export function FeaturedCourses() {
           linkLabel={t("viewAll")}
         />
         <StaggerContainer className="course-grid">
-          {featuredCourses.map((course) => (
+          {listings.map((course) => (
             <StaggerItem key={course.id}><CourseCard course={course} /></StaggerItem>
           ))}
         </StaggerContainer>

@@ -19,7 +19,7 @@ export function CourseGallery({ photos }: { photos: readonly [Photo, ...Photo[]]
     <section className="course-gallery" aria-label={t("gallery")}>
       <Dialog.Root>
         <Dialog.Trigger className="course-gallery-cover" aria-label={t("enlarge", { image: photo.alt })}>
-          <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1440px) 860px, (min-width: 980px) 62vw, 94vw" fetchPriority={index === 0 ? "high" : "auto"} />
+          <Image src={photo.src} unoptimized={photo.src.startsWith("http")} alt={photo.alt} fill sizes="(min-width: 1440px) 860px, (min-width: 980px) 62vw, 94vw" fetchPriority={index === 0 ? "high" : "auto"} />
           <span aria-hidden="true"><Maximize2 size={18} /></span>
         </Dialog.Trigger>
         <CourseDialog title={t("gallery")} className="course-lightbox" onKeyDown={(event) => {
@@ -29,7 +29,7 @@ export function CourseGallery({ photos }: { photos: readonly [Photo, ...Photo[]]
           }
         }}>
           <div className="course-lightbox-image">
-            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1040px) 940px, 88vw" />
+            <Image src={photo.src} unoptimized={photo.src.startsWith("http")} alt={photo.alt} fill sizes="(min-width: 1040px) 940px, 88vw" />
           </div>
           <div className="course-gallery-navigation">
             <button type="button" className="icon-button" aria-label={t("previous")} onClick={() => step(-1)}><ChevronLeft size={20} /></button>
@@ -42,7 +42,7 @@ export function CourseGallery({ photos }: { photos: readonly [Photo, ...Photo[]]
         {photos.map((item, position) => (
           <li key={item.src}>
             <button type="button" aria-pressed={index === position} aria-label={t("thumbnail", { image: item.alt })} onClick={() => setIndex(position)}>
-              <Image src={item.src} alt="" fill sizes="80px" />
+              <Image src={item.src} unoptimized={item.src.startsWith("http")} alt="" fill sizes="80px" />
             </button>
           </li>
         ))}

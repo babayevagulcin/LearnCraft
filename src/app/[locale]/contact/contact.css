@@ -1,0 +1,39 @@
+@layer components {
+  .contact-page { padding-block: clamp(2rem, 6vw, 5rem); min-block-size: 54vh; }
+  .contact-intro h1, .contact-channel h2 { font-family: var(--font-editorial); font-weight: 550; line-height: 1.12; }
+  .contact-intro h1 { font-size: clamp(2.45rem, 5.5vw, 4.5rem); }
+  .contact-intro p, .contact-channel p { max-inline-size: 55ch; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+  .contact-intro p { margin-block-start: .7rem; }
+  .contact-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: .85rem;
+    max-inline-size: 49rem;
+    margin-block: clamp(1.6rem, 4vw, 2.5rem) .85rem;
+  }
+  .contact-channel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .65rem;
+    min-inline-size: 0;
+    padding: clamp(1rem, 3.4vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: .7rem 2rem .7rem .7rem;
+    background: var(--surface);
+  }
+  .contact-channel:nth-child(2) { border-radius: 2rem .7rem .7rem .7rem; }
+  .contact-channel-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: var(--primary);
+  }
+  .contact-channel h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .contact-channel p { flex: 1; }
+  .contact-channel .button { margin-block-start: .35rem; }
+  .contact-page > .section-link { min-block-size: 2.75rem; }
+}

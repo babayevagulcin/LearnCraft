@@ -217,8 +217,5 @@
   }
 }
 
-@media (max-width: 979px) {
-    body:has(.course-detail-page) .back-to-top.icon-button {
-      inset-block-end: calc(4.5rem + 1rem + env(safe-area-inset-bottom, 0px));
-    }
-  }
+
+@layer components { .course-session-list li + li { margin-block-start: .75rem; } }

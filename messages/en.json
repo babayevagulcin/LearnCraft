@@ -1,5 +1,108 @@
 {
+  "Assistant": {"open":"Open LearnCraft assistant","close":"Close assistant","title":"LearnCraft Assistant","description":"Help with LearnCraft and finding training","welcome":"What would you like to learn or do on LearnCraft?","question":"Ask a question","send":"Send question","retry":"Try again","loading":"Checking your question…","privacy":"Questions are sent to Google Gemini. Leave out passwords and personal information.","noMatches":"I couldn’t find a matching published listing. Try another craft or browse all training.","free":"Free","prompts":{"catalog":"Find a pottery course","registration":"How do I register?","instructor":"How do I become an instructor?"},"answers":{"about":"LearnCraft helps you discover creative courses and hands-on workshops across Azerbaijan. Explore in-person and live online training and apply through the listing.","registration":"Create an account with your email and password. Open the verification email, confirm your address, then sign in.","applications":"Sign in, open a listing and choose Apply. Complete the form and consent to share your contact information after acceptance. Track the decision in My Applications.","instructor":"Sign in and submit the instructor application as an individual or training center. Once approved, you can create listings and submit them for review before publication.","catalog":"Here are matching listings from the public catalog. Open a listing for current details.","outside":"I can help with LearnCraft, accounts, applications, instructor onboarding, and public training listings. For other platform questions, contact LearnCraft."},"links":{"about":"About LearnCraft","registration":"Create an account","applications":"Explore training","instructor":"Instructor application","catalog":"Browse all training","outside":"Contact LearnCraft"},"errors":{"invalid":"Enter a question of up to 500 characters.","unavailable":"The assistant is unavailable right now. You can still browse the training catalog.","limited":"The assistant is busy. Please try again later.","failed":"The assistant couldn’t complete your request. Please try again."}},
+  "Admin": {
+    "title":"Administrator dashboard","account":"My account","loading":"Loading…","deploymentPending":"The administrator database migration is awaiting deployment.",
+    "tabs":{"overview":"Overview","instructorApplications":"Instructor applications","listings":"Listing moderation","users":"Users","instructors":"Instructors","categories":"Categories","subcategories":"Subcategories","reports":"Reports","settings":"Platform settings","history":"Audit history"},
+    "counts":{"users":"User accounts","instructors":"Approved instructors","instructorApplications":"Pending instructor applications","listings":"Published listings","pendingListings":"Listings awaiting review","applications":"Training applications","reports":"Active reports","categories":"Categories"},
+    "states":{"pending":"Pending","approved":"Approved","rejected":"Rejected","draft":"Draft","in_review":"Awaiting review","published":"Published","archived":"Archived","learner":"Learner","instructor":"Instructor","moderator":"Moderator","admin":"Administrator","open":"Open","reviewing":"Reviewing","resolved":"Resolved","dismissed":"Dismissed","instructors":"Instructor profiles","instructor_applications":"Instructor applications","listings":"Listings","reports":"Reports","users":"Users","categories":"Categories","subcategories":"Subcategories","platform_settings":"Platform settings","course":"Course","workshop":"Workshop","individual":"Individual instructor","center":"Training center"},
+    "result":{"saved":"Changes saved.","invalid":"Check the fields. A reason is required for rejection and final report decisions.","denied":"You don’t have permission to perform this action.","changed":"This record has changed. Refresh and try again.","conflict":"This change conflicts with an existing record.","failed":"The request failed. Please try again."},
+    "save":"Save","add":"Add entry","edit":"Edit entry","parent":"Parent category","choose":"Choose an option","nameAz":"Azerbaijani name","nameEn":"English name","slug":"URL slug","descriptionAz":"Azerbaijani description","descriptionEn":"English description","showHome":"Show on homepage",
+    "settingsHint":"These settings control whether new applications can be submitted.","trainingIntake":"Accept new training applications","instructorIntake":"Accept new instructor applications","search":"Search","status":"Status","all":"All","kind":"Type","sort":"Sort","latest":"Newest","oldest":"Oldest","alphabetical":"Alphabetical","filter":"Apply filters","clear":"Clear filters","matches":"{count, plural, one {# result} other {# results}}","empty":"No matching records.",
+    "actor":"Actor","preview":"View listing content","publishedPage":"Open public listing","decision":"Decision","approve":"Approve","reject":"Reject","feedback":"Moderation feedback (required for rejection)","review":"Save decision","archive":"Archive published listing","grantModerator":"Grant moderator role","revokeModerator":"Remove moderator role","suspend":"Suspend instructor","restore":"Restore instructor","resolution":"Resolution notes (required for final decisions)","pagination":"Result pages","previous":"Previous page","next":"Next page"
+  },
+  "Instructor": {
+    "removeImage":"Remove image",
+    "dashboard":"Instructor dashboard","apply":"Become an instructor","applyDescription":"Apply as an individual instructor or a training center. You can follow the decision and feedback here.",
+    "individual":"Individual instructor","center":"Training center","learnerAccount":"Learner account","publicProfile":"View public profile","publicListings":"Published training",
+    "tabs":{"overview":"Overview","profile":"Public profile","listings":"Listings","applications":"Incoming applications","notifications":"Notifications"},
+    "counts":{"published":"Published listings","in_review":"Listings in review","pending":"Pending applications","accepted":"Accepted participants"},
+    "status":{"draft":"Draft","in_review":"Pending approval","published":"Approved","archived":"Archived","rejected":"Rejected","pending":"Pending","approved":"Approved"},
+    "empty":{"overview":"No activity yet.","profile":"No profile yet.","listings":"No listings yet.","applications":"No applications yet.","notifications":"No notifications yet."},
+    "result":{"saved":"Changes saved.","submitted":"Submitted for review.","invalid":"Check the fields and try again.","unavailable":"You don’t have access to this action.","failed":"We couldn’t complete the request. Try again.","duplicate":"You already have an application under review.","capacity":"This listing is at capacity.","incomplete":"Add Azerbaijani copy and a future session for a workshop before submitting.","imageInvalid":"Choose a valid JPEG, PNG, or WebP image up to 5 MB and add a description.","imageLimit":"This listing already has 12 images.","intakePaused":"Instructor applications are temporarily paused. Please try again later."},
+    "fields":{"kind":"Type","name":"Public name","statement":"Tell us about your experience and what you plan to teach","category":"Category","subcategory":"Subcategory","format":"Format","city":"City (required for in-person training)","venue":"Venue","level":"Level","price":"Price in AZN","capacity":"Participant capacity (optional)","weeks":"Course duration in weeks","languages":"Training languages","schedule":"Schedule in Baku time, one line per session (YYYY-MM-DD HH:MM-HH:MM)","title":"Title","summary":"Short summary","description":"Description","outcomes":"Learning outcomes, one per line","curriculum":"Curriculum, one topic per line as Title | Description","audience":"Intended audience","prerequisites":"Prerequisites","materials":"Materials","equipment":"Equipment provided","image":"Listing image","alt":"Image description in Azerbaijani"},
+    "course":"Course","workshop":"Workshop","liveOnline":"Live online","inPerson":"In person","select":"Select an option","optional":"Optional","azRequired":"Azerbaijani (required)","enOptional":"English (optional)","moreFields":"Curriculum and materials","images":"Listing images","upload":"Upload image",
+    "working":"Please wait…","submitApplication":"Send instructor application","saveProfile":"Save public profile","saveDraft":"Save draft","create":"Create listing","preview":"Preview listing","edit":"Edit draft","backToListings":"Back to listings","submitReview":"Submit for approval","reopen":"Return to draft","archive":"Archive listing","revisionHint":"Returning an approved listing to draft removes it from the public catalog until it is approved again.","untitled":"Untitled listing","privateContact":"Contact details are private until acceptance with consent.","accept":"Accept","reject":"Reject","newApplication":"New training application","reviewNotice":"A moderation decision is available.","open":"Open"
+  },
+  "Learner": {
+    "accountLink": "Account",
+    "navigation": "Learner dashboard",
+    "tabs": { "profile": "Profile", "favorites": "Favorites", "applications": "My applications", "notifications": "Notifications" },
+    "profile": {
+      "name": "Full name", "email": "Contact email", "phone": "Phone number (optional)", "save": "Save profile",
+      "hint": "Your contact email can differ from your sign-in email. An instructor can see your contact information only after accepting an application for which you gave consent."
+    },
+    "favorite": { "saved": "Added to favorites.", "removed": "Removed from favorites.", "failed": "Couldn’t update favorites. Try again." },
+    "application": {
+      "closed": "Applications closed", "loading": "Loading your application…", "submit": "Send application",
+      "pending": "Sending your application…", "submitted": "Application sent. Follow its progress in My applications.",
+      "duplicate": "You already applied for this training.", "unavailable": "This listing is no longer accepting applications.",
+      "failed": "We couldn’t complete your request. Try again.",
+      "note": "Confirm your contact details. They are saved in your profile and shared with the instructor only if they accept your application."
+    },
+    "status": { "pending": "Pending", "accepted": "Accepted", "rejected": "Rejected", "withdrawn": "Withdrawn" },
+    "notice": { "application_status": "An application status changed.", "listing_review": "A listing review was updated.", "instructor_review": "An instructor review was updated.", "application_received": "A new training application arrived." },
+    "empty": { "profile": "No profile details yet.", "favorites": "You haven’t saved any training yet.", "applications": "You haven’t applied for any training yet.", "notifications": "You have no notifications." },
+    "feedback": { "success": "Changes saved.", "failed": "We couldn’t save your changes. Try again.", "invalid": "Check the information you entered.", "expired": "Your session has expired.", "changed": "The application has already changed." },
+    "loading": "Loading…", "loadFailed": "We couldn’t load this section. Reload the page to try again.",
+    "unavailable": "This action is currently unavailable.", "listingUnavailable": "Listing unavailable",
+    "working": "Please wait…", "read": "Read", "unread": "Unread", "markRead": "Mark as read", "withdraw": "Withdraw application",
+    "pagination": "Account pages", "previous": "Previous page", "next": "Next page", "signIn": "Sign in"
+  },
+  "Auth": {
+    "pages": {
+      "signIn": { "title": "Sign in", "description": "Sign in to your LearnCraft account." },
+      "signUp": { "title": "Create an account", "description": "Join LearnCraft to discover creative courses and workshops." },
+      "forgot": { "title": "Forgot your password?", "description": "Enter your email address to request a password reset link." },
+      "verify": { "title": "Verify your email", "description": "Confirm your email using the link we sent. You can request a new link here." },
+      "reset": { "title": "Choose a new password", "description": "Choose a new password for your LearnCraft account." }
+    },
+    "email": "Email address",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "passwordHint": "Use at least 8 characters.",
+    "working": "Please wait…",
+    "forgotLink": "Forgot your password?",
+    "signUpLink": "Create an account",
+    "signInLink": "Back to sign in",
+    "resendLink": "Request a new verification link",
+    "requestLink": "Request another reset link",
+    "actions": {
+      "signIn": "Sign in", "signUp": "Create account", "forgot": "Send reset link",
+      "resend": "Send verification link", "verify": "Confirm email", "reset": "Update password", "google": "Continue with Google"
+    },
+    "errors": {
+      "invalidEmail": "Enter a valid email address.",
+      "requiredPassword": "Enter your password.",
+      "weakPassword": "Choose a strong password with at least 8 characters. Use a different password from your current one.",
+      "passwordMismatch": "The passwords do not match.",
+      "invalidCredentials": "The email address or password is incorrect.",
+      "emailNotConfirmed": "Verify your email before signing in.",
+      "rateLimited": "Too many attempts. Wait a moment and try again.",
+      "linkExpired": "This link has expired or has already been used. Request a new link.",
+      "emailBrowserMismatch": "Open the email link in the browser where you requested it. If you were confirming your email, you may already be able to sign in.",
+      "unavailable": "This sign-in option is currently unavailable.",
+      "requestFailed": "We couldn’t complete your request. Please try again."
+    },
+    "notices": {
+      "checkEmail": "If this address can receive a verification link, check your inbox and spam folder.",
+      "recoverySent": "If an account exists for that address, check your inbox and spam folder for a reset link.",
+      "passwordUpdated": "Your password has been updated. Sign in with the new password.",
+      "emailVerified": "Your email address is verified.",
+      "signedOut": "You’re signed out.",
+      "callbackFailed": "We couldn’t finish signing you in with Google. Please try again.",
+      "linkExpired": "This link is missing or invalid. Request a new email link.",
+      "accessDenied": "This area is available to approved instructors.",
+      "signOutFailed": "We couldn’t sign you out. Please try again."
+    },
+    "account": {
+      "title": "Your account", "roles": "Account roles", "instructorLink": "Instructor access",
+      "approved": "Your instructor profile is approved.", "explore": "Explore courses", "signOut": "Sign out",
+      "role": { "learner": "Learner", "instructor": "Instructor", "moderator": "Moderator", "admin": "Administrator" }
+    }
+  },
   "Site": {
+    "demoTitle": "Development demo",
+    "demoNotice": "Development demo · Fictional listings for presentation only.",
     "title": "LearnCraft — Creative courses in Azerbaijan",
     "description": "Find creative courses and hands-on workshops in Azerbaijan.",
     "skip": "Skip to main content",
@@ -687,5 +790,70 @@
         "detailAlt": "Craft materials for print experiments"
       }
     }
+  },
+
+  "About": {
+    "title": "Learning to make, together",
+    "metaTitle": "About — LearnCraft",
+    "description": "LearnCraft connects people who want to learn creative skills with instructors who share their craft across Azerbaijan.",
+    "heroAlt": "An artisan shaping a clay vessel on a pottery wheel",
+    "mission": {
+      "title": "Our mission",
+      "body": "Make creative training easier to find and help learners choose sessions that fit their interests, experience, and schedules."
+    },
+    "vision": {
+      "title": "Our vision",
+      "body": "We want to see creative skills passed between generations in Azerbaijan, with room for new ideas and more ways for local instructors to reach learners."
+    },
+    "how": {
+      "title": "How LearnCraft works",
+      "discover": {
+        "title": "Discover a session",
+        "body": "Find courses and workshops by craft, experience level, and location."
+      },
+      "apply": {
+        "title": "Apply to take part",
+        "body": "Review the program, schedule, and participation requirements, then apply when you find a good fit."
+      },
+      "create": {
+        "title": "Learn and create",
+        "body": "Try new techniques and make something of your own with guidance from the instructor, in a studio or live online."
+      }
+    },
+    "peopleTitle": "For learners and instructors",
+    "peopleAlt": "An artisan’s hands printing a botanical pattern onto fabric",
+    "learner": {
+      "title": "For learners",
+      "body": "Compare training in painting, ceramics, textiles, and more in one place. Know the schedule and format before you apply."
+    },
+    "instructor": {
+      "title": "For instructors",
+      "body": "Share your course or workshop program, materials, and participation requirements so interested learners can find it and apply."
+    },
+    "explore": "Explore courses",
+    "workshops": "Browse workshops",
+    "teach": "Contact us about teaching"
+  },
+  "Contact": {
+    "title": "Contact",
+    "metaTitle": "Contact — LearnCraft",
+    "description": "Have a question about finding a course, applying, or sharing your own training on LearnCraft?",
+    "whatsapp": "Message us on WhatsApp",
+    "message": "Hello, I have a question about LearnCraft.",
+    "channelTitle": "Write to LearnCraft",
+    "channelDescription": "WhatsApp opens with a draft message. You can add your question before sending it.",
+    "email": "Email",
+    "emailAction": "Send an email",
+    "about": "About LearnCraft"
+  },
+
+  "CatalogRuntime": {
+    "errorTitle": "We couldn’t load the catalog",
+    "errorDescription": "Try again in a moment.",
+    "retry": "Try again",
+    "loading": "Loading the catalog…",
+    "empty": "There are no published courses or workshops yet.",
+    "noSchedule": "The schedule hasn’t been published yet.",
+    "applyWorkshop": "Apply for this workshop"
   }
 }

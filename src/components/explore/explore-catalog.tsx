@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, Search, SearchX, X } from "lucide-react";
 import { useTranslations, useFormatter } from "next-intl";
 import { routes } from "@/config/routes";
+import type { CatalogReference, CourseView } from "@/lib/supabase/catalog-runtime";
 import type { ExploreListing } from "@/data/explore";
 import { Link } from "@/i18n/navigation";
 import { exploreHref, exploreParams, filterKeys, type ExploreQuery } from "@/lib/explore-query";
@@ -11,17 +12,18 @@ import { ExploreFilterForm, ExploreHiddenFields, useExploreChoices } from "./exp
 type CatalogProps = {
   action: string;
   query: ExploreQuery;
-  listings: readonly ExploreListing[];
+  listings: readonly (ExploreListing | CourseView)[];
+  reference?: CatalogReference;
   total: number;
   pageCount: number;
   searchHasMatches: boolean;
 };
 
-export function ExploreCatalog({ action, query, listings, total, pageCount, searchHasMatches }: CatalogProps) {
+export function ExploreCatalog({ action, query, listings, total, pageCount, searchHasMatches, reference }: CatalogProps) {
   const t = useTranslations("Explore");
   const nav = useTranslations("Navigation");
   const formatter = useFormatter();
-  const choices = useExploreChoices();
+  const choices = useExploreChoices(reference);
   const active = filterKeys.flatMap((key) => {
     const value = query[key];
     if (value === undefined) return [];
@@ -34,7 +36,7 @@ export function ExploreCatalog({ action, query, listings, total, pageCount, sear
   const clearFilters = exploreHref({ q: query.q, sort: query.sort, page: 1 });
   const noSearch = Boolean(query.q) && !searchHasMatches;
   const controlKey = JSON.stringify(exploreParams({ ...query, page: 1 }));
-  const fields = <ExploreFilterForm key={controlKey} action={action} query={query} choices={choices} />;
+  const fields = <ExploreFilterForm key={controlKey} action={action} query={query} choices={choices} reference={reference} />;
 
   return (
     <div className="explore-page">

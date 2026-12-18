@@ -1,0 +1,11 @@
+.admin-filter { grid-template-columns: repeat(auto-fit,minmax(min(100%, 144px),1fr)); align-items: end; }
+.admin-filter .button { min-height: 46px; justify-content: center; }
+.admin-result-count { color: var(--muted); margin-block: 20px 10px; }
+.admin-record { padding-block: 14px; border-block-end: 1px solid var(--border); min-width: 0; }
+.admin-record h3 { font: 600 1.3rem/1.3 var(--font-editorial); }
+.admin-record :is(p, details) { margin-block-start: 7px; }
+.admin-record summary { color: var(--primary); min-height: 44px; padding-block: 10px; cursor: pointer; }
+.admin-record .auth-form { max-width: 670px; }
+.admin-record :is(code,bdi) { overflow-wrap: anywhere; }
+.auth-form .admin-check { display: flex; align-items: center; gap: .55rem; min-height: 44px; }
+.auth-form .admin-check input { width: auto; min-height: 0; }

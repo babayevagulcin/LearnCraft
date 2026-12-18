@@ -1,0 +1,63 @@
+select:not([multiple], [size]) {
+  color-scheme: light;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid color-mix(in srgb, var(--border), var(--muted) 30%);
+  border-radius: .5rem;
+  background-color: var(--surface);
+  color: var(--foreground);
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.dark select:not([multiple], [size]) { color-scheme: dark; }
+select:disabled { cursor: not-allowed; }
+select :is(option, optgroup) { color: var(--foreground); background-color: var(--surface); }
+
+select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+  select:not([multiple], [size]),
+  select:not([multiple], [size])::picker(select) { appearance: base-select; }
+
+  select:not([multiple], [size])::picker(select) {
+    margin-block: .3rem;
+    padding: .25rem;
+    max-inline-size: calc(100vw - 2rem);
+    max-block-size: min(22rem, 55dvh);
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: .55rem;
+    background: var(--surface);
+    color: var(--foreground);
+    box-shadow: var(--shadow);
+  }
+
+  select:not([multiple], [size])::picker-icon { color: var(--primary); }
+  select:not([multiple], [size]) option {
+    min-block-size: 44px;
+    justify-content: space-between;
+    gap: .55rem;
+    padding: .5rem .65rem;
+    border-radius: .35rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  select:not([multiple], [size]) option:checked {
+    color: var(--primary);
+    background: var(--secondary);
+    font-weight: 600;
+  }
+  select:not([multiple], [size]) option:not(:disabled):is(:hover, :focus-visible) {
+    color: var(--on-primary);
+    background: var(--primary);
+  }
+  select:not([multiple], [size]) option:disabled { color: var(--muted); }
+  select:not([multiple], [size]) option::checkmark { order: 1; }
+  select:not([multiple], [size]) optgroup::before { padding: .4rem .65rem; color: var(--muted); }
+}

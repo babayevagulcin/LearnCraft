@@ -9,8 +9,8 @@
   --brand-forest: #24483d;
   --primary: var(--brand-forest);
   --on-primary: #fff;
-  --cta-dark: var(--foreground);
-  --cta-light: var(--surface);
+  --button-surface: var(--primary);
+  --button-ink: var(--background);
   --accent: #bc7958;
   --accent-text: #8a5039;
   --foreground: #222824;
@@ -28,6 +28,7 @@
   --layer-skip-link: 50;
   --motion-ease: cubic-bezier(.22, .72, .25, 1);
   --motion-micro: 190ms;
+  --motion-interaction: var(--motion-micro) var(--motion-ease);
   --motion-button: 300ms;
   --motion-button-hover: 300ms ease-in-out;
   --motion-mascot-success: 2350ms;
@@ -55,8 +56,8 @@
   --secondary: #333e32;
   --primary: #b5c8ad;
   --on-primary: #202721;
-  --cta-dark: var(--background);
-  --cta-light: var(--primary);
+  --button-surface: var(--primary);
+  --button-ink: var(--background);
   --accent: #d69a7c;
   --accent-text: #d69a7c;
   --foreground: #f0ebe2;
@@ -244,15 +245,6 @@
   .desktop-nav a {
     @apply relative flex items-center whitespace-nowrap text-sm font-medium text-muted;
     min-height: var(--site-header-row-height);
-    transition: color 160ms ease;
-  }
-
-  .desktop-nav a:hover, .desktop-nav a[aria-current] { @apply text-primary; }
-  .desktop-nav a[aria-current] { @apply font-semibold; }
-
-  .desktop-nav a[aria-current]::after {
-    content: "";
-    @apply absolute inset-x-0 bottom-[-1px] h-0.5 bg-primary;
   }
 
   .header-controls { @apply flex items-center justify-end gap-2; }
@@ -269,8 +261,6 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-md px-4 text-sm font-semibold whitespace-nowrap;
   }
 
-  .button-outline { @apply border; }
-  .button-primary { @apply border; }
   .header-sign-in { @apply ml-1; }
 
   .mobile-navigation { display: none; }
@@ -286,7 +276,7 @@
   .drawer-header { @apply flex items-center justify-between gap-4; }
   .drawer-nav ul { @apply grid gap-1; }
   .drawer-nav a { @apply block rounded-md p-3 text-sm font-medium; }
-  .drawer-nav a:hover, .drawer-nav a[aria-current] { @apply bg-secondary text-primary; }
+  .drawer-nav a[aria-current] { @apply bg-secondary text-primary; }
 
   .hero {
     display: grid;
@@ -336,7 +326,7 @@
 
   .search-field {
     @apply flex min-h-12 min-w-0 flex-1 items-center gap-2.5 rounded-md border border-border bg-surface px-3.5 text-muted;
-    transition: border-color var(--home-motion), background-color var(--home-motion), color var(--home-motion);
+    transition: border-color var(--motion-interaction), background-color var(--motion-interaction), color var(--motion-interaction);
   }
 
   .search-field > svg { flex: none; }
@@ -364,14 +354,14 @@
     z-index: -1;
     border: 1px solid color-mix(in srgb, var(--accent) 56%, var(--border));
     border-radius: var(--photo-radius);
-    transition: border-color var(--home-motion);
+    transition: border-color var(--motion-interaction);
   }
 
   .hero-photo {
     @apply relative isolate overflow-hidden bg-secondary;
     aspect-ratio: 1.28;
     border-radius: var(--photo-radius);
-    transition: background-color var(--home-motion);
+    transition: background-color var(--motion-interaction);
   }
 
   .hero-photo img, .card-photo img { object-fit: cover; }
@@ -386,7 +376,7 @@
     stroke-linecap: round;
     opacity: .72;
     pointer-events: none;
-    transition: color var(--home-motion);
+    transition: color var(--motion-interaction);
   }
 
   .hero-rays { top: -.9rem; right: -1.1rem; }
@@ -396,7 +386,7 @@
   .featured-section {
     @apply border-y border-border bg-secondary;
     padding-block: clamp(3rem, 5.8vw, 5.625rem);
-    transition: background-color var(--home-motion), border-color var(--home-motion);
+    transition: background-color var(--motion-interaction), border-color var(--motion-interaction);
   }
 
   .section-heading {
@@ -419,7 +409,7 @@
     position: relative;
     padding-top: 1.45rem;
     border-top: 1px solid var(--border);
-    transition: border-color var(--home-motion);
+    transition: border-color var(--motion-interaction);
   }
 
   .categories-section .section-heading::before {
@@ -429,7 +419,7 @@
     width: 3.25rem;
     height: 2px;
     background-color: var(--accent);
-    transition: background-color var(--home-motion);
+    transition: background-color var(--motion-interaction);
   }
 
   .section-link {
@@ -437,13 +427,16 @@
   }
 
   .category-grid, .course-grid { display: grid; gap: clamp(.875rem, 1.8vw, 1.5rem); }
-  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --reveal-start-opacity: .8;
+  }
   .course-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
   .category-card, .course-card {
     @apply relative flex h-full flex-col border border-border bg-surface;
     transition: border-color var(--motion-card) var(--motion-ease),
-      background-color var(--home-motion);
+      background-color var(--motion-interaction);
   }
 
   .category-card {
@@ -493,7 +486,7 @@
 
   .card-photo {
     @apply relative isolate overflow-hidden bg-secondary;
-    transition: background-color var(--home-motion);
+    transition: background-color var(--motion-interaction);
   }
   .category-photo { aspect-ratio: 1.65; }
   .category-grid > [data-layout="lead"] .category-photo { aspect-ratio: 2.55; }
@@ -520,10 +513,6 @@
     @apply grid size-8 shrink-0 place-items-center rounded-full border border-border text-primary;
 
   }
-  .category-card:focus-visible .category-arrow {
-    @apply border-primary bg-primary text-on-primary;
-  }
-
   .course-body { @apply flex flex-1 flex-col px-4 pt-4 pb-3.5; }
   .course-category { @apply mb-1.5 text-[.72rem] font-semibold text-accent-text; }
   .course-body h3 { @apply text-base leading-snug font-semibold; }
@@ -532,7 +521,7 @@
     background-repeat: no-repeat;
     background-size: 0 1px;
     background-position: bottom left;
-    transition: background-size var(--home-motion), color var(--home-motion);
+    transition: background-size var(--motion-interaction), color var(--motion-interaction);
   }
   .course-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--course-radius); }
   .course-link:focus-visible { outline: none; color: var(--primary); background-size: 100% 1px; }
@@ -546,35 +535,48 @@
   .course-price { @apply mt-4 border-t border-border pt-3 text-sm font-bold text-primary; }
 
   .favorite-button {
-    @apply absolute top-3.5 right-3.5 z-10 grid size-11 place-items-center rounded-full border border-border bg-surface text-primary;
+    @apply absolute top-3.5 right-3.5 z-10 grid size-11 place-items-center rounded-full border border-border bg-surface text-foreground;
   }
   .favorite-button[aria-pressed="true"] { @apply text-accent-text; }
+  .favorite-error {
+    @apply absolute top-16 right-3.5 z-10 max-w-48 rounded-md border border-border bg-surface px-2 py-1 text-xs text-accent-text;
+  }
+  :is(.learner-item, .course-actions) .favorite-error { position: static; }
 
   .footer-main {
     @apply flex items-start justify-between gap-8 py-10;
   }
   .footer-main p { @apply mt-2.5 max-w-sm text-sm leading-relaxed text-muted; }
   .footer-links { @apply flex flex-wrap items-center gap-x-6 gap-y-3 pt-2.5 text-sm text-muted; }
-  .footer-links a:hover { @apply text-primary underline underline-offset-4; }
   .footer-legal { @apply border-t border-border py-5 text-xs text-muted; }
   .not-found { @apply py-20; }
   .not-found .button { @apply mt-6; }
 }
 
+@media (max-width: 900px) {
+  .category-grid:has(> [data-layout="lead"]) > :last-child:nth-child(even),
+  .category-grid:not(:has(> [data-layout="lead"])) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 @media (min-width: 901px) {
-  .category-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: repeat(2, clamp(12rem, 17vw, 15.25rem)) auto;
+  .category-grid { grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+  .category-grid:has(> [data-layout="lead"]) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="lead"] { grid-column: span 5; grid-row: span 2; }
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="tile"] { grid-column: span 4; }
+  .category-grid:has(> [data-layout="lead"]) > :is(:nth-child(3), :nth-child(4)) { grid-column: span 3; }
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="tile"]:nth-child(-n+5) {
+    min-height: clamp(12rem, 17vw, 15.25rem);
   }
-  .category-grid > [data-layout="lead"] { grid-column: span 5; grid-row: span 2; }
-  .category-grid > [data-layout="tile"] { grid-column: span 3; }
-  .category-grid > :is(:nth-child(2), :nth-child(5)) { grid-column: span 4; }
-  .category-grid > :not([data-layout="compact"]) .category-photo {
+  .category-grid:has(> [data-layout="lead"]) > :nth-child(-n+5) .category-photo {
     flex: 1 1 0;
     min-height: 0;
     aspect-ratio: auto;
   }
-  .category-grid > :not([data-layout="compact"]) .category-label { flex: none; min-height: 3.875rem; }
+  .category-grid:has(> [data-layout="lead"]) > :nth-child(-n+5) .category-label { flex: none; min-height: 3.875rem; }
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="tile"]:nth-child(3n+6):last-child { grid-column: 1 / -1; }
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="tile"]:nth-child(3n+6):last-child .category-photo { aspect-ratio: 3.5; }
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="tile"]:nth-child(3n+6):nth-last-child(2),
+  .category-grid:has(> [data-layout="lead"]) > [data-layout="tile"]:nth-child(3n+7):last-child { grid-column: span 6; }
 }
 
 @media (max-width: 1070px) {
@@ -634,8 +636,7 @@
 }
 
 body:has(.home-page) {
-  --home-motion: var(--motion-micro) var(--motion-ease);
-  transition: background-color var(--home-motion), color var(--home-motion);
+  transition: background-color var(--motion-interaction), color var(--motion-interaction);
 }
 
 html:has(.home-page)::view-transition-old(root),
@@ -645,45 +646,17 @@ html:has(.home-page)::view-transition-new(root) {
 }
 
 body:has(.home-page) .footer-legal {
-  transition: border-color var(--home-motion), color var(--home-motion);
+  transition: border-color var(--motion-interaction), color var(--motion-interaction);
 }
 
-body:has(.home-page) :is(.brand, .desktop-nav a, .hero-eyebrow, .hero h1 em, .hero-description,
+body:has(.home-page) :is(.brand, .hero-eyebrow, .hero h1 em, .hero-description,
   .section-heading p, .course-category, .course-details, .course-instructor) {
-  transition: color var(--home-motion);
+  transition: color var(--motion-interaction);
 }
 
 .home-page .course-price {
-  transition: border-color var(--home-motion), color var(--home-motion);
+  transition: border-color var(--motion-interaction), color var(--motion-interaction);
 }
-
-body:has(.home-page) .footer-links a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  position: relative;
-  transition: color var(--home-motion);
-}
-
-body:has(.home-page) .footer-links a:hover { text-decoration: none; }
-body:has(.home-page) .drawer-nav a { min-height: 44px; }
-
-body:has(.home-page) :is(.desktop-nav a, .footer-links a)::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background-color: var(--primary);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--home-motion), background-color var(--home-motion);
-}
-
-body:has(.home-page) .desktop-nav a::after { height: 2px; }
-body:has(.home-page) .footer-links a::after { bottom: .5rem; }
-
-body:has(.home-page) :is(.desktop-nav a, .footer-links a):focus-visible::after,
-body:has(.home-page) .desktop-nav a[aria-current]::after { transform: scaleX(1); }
 
 @media (hover: hover) and (pointer: fine) {
   .site-header .brand:hover {
@@ -691,12 +664,6 @@ body:has(.home-page) .desktop-nav a[aria-current]::after { transform: scaleX(1);
     --mascot-time: var(--motion-mascot-in);
   }
 
-  .home-page .course-card:hover {
-    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
-  }
-
-  .home-page .course-link:hover { color: var(--primary); }
-  body:has(.home-page) :is(.desktop-nav a, .footer-links a):hover::after { transform: scaleX(1); }
 }
 
 .home-page :is(.category-card, .course-card):active { border-color: var(--primary); }

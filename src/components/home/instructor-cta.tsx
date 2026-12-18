@@ -15,7 +15,7 @@ export function InstructorCta() {
         <div className="teaching-copy">
           <h2 id="teaching-title">{t("title")}</h2>
           <p>{t("description")}</p>
-          <Link className="button button-cta teaching-button" href={routes.signIn}>
+          <Link className="button button-cta teaching-button" href={routes.instructorApply}>
             {t("cta")} <ArrowRight className="button-arrow" aria-hidden="true" size={17} />
           </Link>
         </div>

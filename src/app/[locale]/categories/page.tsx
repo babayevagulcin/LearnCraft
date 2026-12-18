@@ -13,6 +13,7 @@ import { exploreListings } from "@/data/explore";
 import { heroImage } from "@/data/home";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { catalogReference, developmentCatalog, developmentCatalogEnabled } from "@/lib/supabase/catalog-runtime";
 import "@/components/ui/scroll-reveal.css";
 import "./categories.css";
 
@@ -33,10 +34,16 @@ export default async function CategoriesPage({ params }: DirectoryProps) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const [t, nav] = await Promise.all([getTranslations("CategoryDirectory"), getTranslations("Navigation")]);
-  const counts = new Map<CategoryId, number>();
-  for (const { category } of exploreListings) counts.set(category, (counts.get(category) ?? 0) + 1);
-
-  const featured = featuredIds.flatMap((id) => categoryCatalog.filter((category) => category.id === id));
+  const database = developmentCatalogEnabled()
+    ? await Promise.all([catalogReference(locale), (await developmentCatalog()).categoryCounts()]) : null;
+  const items = database?.[0].categories ?? categoryCatalog;
+  const counts = new Map<string, number>();
+  if (database) {
+    for (const row of database[1]) counts.set(row.category_id, row.total);
+  } else {
+    for (const { category } of exploreListings) counts.set(category, (counts.get(category) ?? 0) + 1);
+  }
+  const featured = featuredIds.flatMap((id) => items.filter((category) => category.id === id));
 
   return (
     <div className="category-directory">
@@ -82,9 +89,9 @@ export default async function CategoriesPage({ params }: DirectoryProps) {
             <h2 id="directory-collection-title">{t("collectionTitle")}</h2>
             <p>{t("collectionDescription")}</p>
           </div>
-          {categoryCatalog.length ? (
+          {items.length ? (
             <StaggerContainer className="directory-collection" interval={55}>
-              {categoryCatalog.map((category) => (
+              {items.map((category) => (
                 <StaggerItem key={category.id} threshold={0.12} distance={24} mobileDistance={12}>
                   <DirectoryCard category={category} count={counts.get(category.id) ?? 0} layout="collection" />
                 </StaggerItem>

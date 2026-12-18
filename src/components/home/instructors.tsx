@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import type { InstructorView } from "@/lib/supabase/catalog-runtime";
 import { instructors, type Instructor } from "@/data/home";
 import { Link } from "@/i18n/navigation";
 import { StaggerContainer, StaggerItem } from "@/components/ui/scroll-reveal";
 import { SectionHeading } from "./section-heading";
 
-export function InstructorCard({ instructor, href }: { instructor: Instructor; href?: string }) {
+export function InstructorCard({ instructor, href }: { instructor: Instructor | InstructorView; href?: string }) {
   const t = useTranslations("Instructors");
   const category = useTranslations("Categories");
 
@@ -20,22 +21,22 @@ export function InstructorCard({ instructor, href }: { instructor: Instructor; h
         />
       </div>
       <div className="instructor-copy">
-        <p className="editorial-label">{category(instructor.specialty)}</p>
+        <p className="editorial-label">{"specialtyName" in instructor ? instructor.specialtyName : category(instructor.specialty)}</p>
         <h3>{href ? <Link className="instructor-link" href={href}>{instructor.name}</Link> : instructor.name}</h3>
-        <p>{t(instructor.id)}</p>
+        <p>{"bio" in instructor ? instructor.bio : t(instructor.id)}</p>
       </div>
     </article>
   );
 }
 
-export function Instructors() {
+export function Instructors({ items = instructors }: { items?: readonly (Instructor | InstructorView)[] }) {
   const t = useTranslations("Instructors");
 
   return (
     <section className="instructors-section site-container" aria-labelledby="instructors-title">
       <SectionHeading id="instructors-title" title={t("title")} description={t("description")} />
       <StaggerContainer className="instructor-grid">
-        {instructors.map((instructor) => (
+        {items.map((instructor) => (
           <StaggerItem key={instructor.id}>
             <InstructorCard instructor={instructor} />
           </StaggerItem>

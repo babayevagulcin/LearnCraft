@@ -16,6 +16,7 @@ import { findCategoryBySlug, getCategoryDetails } from "@/data/category-details"
 import { getPathname, Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { exploreHref, exploreParams, parseExploreQuery, sortListings, type RawExploreQuery } from "@/lib/explore-query";
+import { catalogCategory, catalogInstructors, catalogReference, courseView, developmentCatalog, developmentCatalogEnabled, workshopViews } from "@/lib/supabase/catalog-runtime";
 import "@/components/ui/scroll-reveal.css";
 import "@/components/home/home-editorial.css";
 import "../categories.css";
@@ -29,30 +30,59 @@ const pageSize = 4;
 
 export async function generateMetadata({ params }: Pick<DetailProps, "params">): Promise<Metadata> {
   const { locale, slug } = await params;
-  const category = findCategoryBySlug(slug);
-  if (!hasLocale(routing.locales, locale) || !category) notFound();
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const category = developmentCatalogEnabled() ? await catalogCategory(slug, locale) : findCategoryBySlug(slug);
+  if (!category) notFound();
   const t = await getTranslations({ locale, namespace: "CategoryDirectory.categories" });
-  const title = `${t(`${category.id}.name`)} — LearnCraft`;
-  const description = t(`${category.id}.description`);
+  const title = `${"name" in category ? category.name : t(`${category.id}.name`)} — LearnCraft`;
+  const description = "description" in category ? category.description : t(`${category.id}.description`);
 
   return { title, description, openGraph: { title, description, locale: locale === "az" ? "az_AZ" : "en", type: "website" } };
 }
 
 export default async function CategoryDetailsPage({ params, searchParams }: DetailProps) {
   const { locale, slug } = await params;
-  const category = findCategoryBySlug(slug);
-  if (!hasLocale(routing.locales, locale) || !category) notFound();
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const category = developmentCatalogEnabled() ? await catalogCategory(slug, locale) : findCategoryBySlug(slug);
+  if (!category) notFound();
   setRequestLocale(locale);
 
   const raw = await searchParams;
   const query = parseExploreQuery(raw);
-  const selected = category.subcategories.find((id) => id === query.subcategory);
+  const live = "name" in category;
+  const selected = live ? category.subcategories.find(({ id }) => id === raw.subcategory)?.id
+    : category.subcategories.find((id) => id === query.subcategory);
   const pathname = `${routes.categories}/${category.slug}`;
   const today = new Date().toISOString().slice(0, 10);
-  const { listings, workshops, instructors, related } = getCategoryDetails(category, today);
-  const matching = selected ? listings.filter((listing) => listing.subcategory === selected) : listings;
-  const ordered = sortListings(matching, query.sort, today);
-  const pageCount = Math.max(1, Math.ceil(ordered.length / pageSize));
+  const data = live ? await (async () => {
+    const [repository, reference] = await Promise.all([developmentCatalog(), catalogReference(locale)]);
+    const scope = { locale, category: slug } as const;
+    const now = new Date();
+    const [results, program, instructors, counts] = await Promise.all([
+      repository.browse({ ...scope, kind: "course", subcategory: selected, sort: query.sort, limit: pageSize, offset: (query.page - 1) * pageSize }),
+      repository.browse({ ...scope, kind: "workshop", startsFrom: now.toISOString(), sort: "soonest", limit: 4 }),
+      catalogInstructors(repository, reference, locale, { category: category.id, limit: 8 }),
+      repository.categoryCounts(),
+    ]);
+    const countById = new Map(counts.map((item) => [item.category_id, item.total]));
+    return {
+      visibleListings: await Promise.all(results.listings.map((row) => courseView(row, reference))),
+      matchingCount: results.total, courseCount: countById.get(category.id) ?? 0,
+      workshops: await workshopViews(program.listings, reference, now), workshopCount: program.total, instructors,
+      related: reference.categories.filter((item) => item.id !== category.id).slice(0, 3)
+        .map((item) => ({ category: item, count: countById.get(item.id) ?? 0 })),
+    };
+  })() : (() => {
+    const fixture = getCategoryDetails(category, today);
+    const matching = selected ? fixture.listings.filter((item) => item.subcategory === selected) : fixture.listings;
+    const ordered = sortListings(matching, query.sort, today);
+    return {
+      ...fixture, visibleListings: ordered.slice((query.page - 1) * pageSize, query.page * pageSize),
+      matchingCount: ordered.length, courseCount: fixture.listings.length, workshopCount: fixture.workshops.length,
+    };
+  })();
+  const { visibleListings, matchingCount, courseCount, workshopCount, workshops, instructors, related } = data;
+  const pageCount = Math.max(1, Math.ceil(matchingCount / pageSize));
   const page = Math.min(query.page, pageCount);
 
   function categoryHref(subcategory = selected, targetPage = 1) {
@@ -70,9 +100,9 @@ export default async function CategoryDetailsPage({ params, searchParams }: Deta
     getTranslations("Navigation"),
     getTranslations("Explore.subcategories"),
   ]);
-  const name = directory(`${category.id}.name`);
+  const name = live ? category.name : directory(`${category.id}.name`);
+  const options = live ? category.subcategories : category.subcategories.map((id) => ({ id, name: children(id) }));
   const browseHref = exploreHref({ category: category.slug, subcategory: selected, sort: query.sort, page: 1 });
-  const visibleListings = ordered.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <div className="category-detail">
@@ -88,10 +118,10 @@ export default async function CategoryDetailsPage({ params, searchParams }: Deta
           <div className="category-detail-hero">
             <div className="category-detail-hero-copy">
               <h1>{name}</h1>
-              <p>{directory(`${category.id}.description`)}</p>
+              <p>{live ? category.description : directory(`${category.id}.description`)}</p>
               <ul className="category-detail-counts">
-                <li>{t("sampleCourses", { count: listings.length })}</li>
-                <li>{t("sampleWorkshops", { count: workshops.length })}</li>
+                <li>{t("sampleCourses", { count: courseCount })}</li>
+                <li>{t("sampleWorkshops", { count: workshopCount })}</li>
               </ul>
             </div>
             <div className="category-detail-cover">
@@ -105,22 +135,22 @@ export default async function CategoryDetailsPage({ params, searchParams }: Deta
         <section className="category-detail-training" aria-labelledby="category-training-title">
           <div className="category-detail-heading">
             <h2 id="category-training-title">{t("training")}</h2>
-            <p>{t("results", { count: matching.length })}</p>
+            <p>{t("results", { count: matchingCount })}</p>
           </div>
           <div className="category-detail-controls">
             <nav aria-label={t("subcategoryNavigation")} className="category-detail-subcategories">
               <ul>
                 <li><Link href={allHref} scroll={false} aria-current={selected ? undefined : "true"}>{t("allSubcategories")}</Link></li>
-                {category.subcategories.map((id) => (
+                {options.map(({ id, name: label }) => (
                   <li key={id}>
                     <Link href={categoryHref(id)} scroll={false} aria-current={selected === id ? "true" : undefined}>
-                      {children(id)}
+                      {label}
                     </Link>
                   </li>
                 ))}
               </ul>
             </nav>
-            {listings.length > 0 && (
+            {courseCount > 0 && (
               <form action={getPathname({ locale, href: pathname })} className="category-detail-sort" method="get">
                 {selected && <input type="hidden" name="subcategory" value={selected} />}
                 <ExploreSort key={query.sort} value={query.sort} />
@@ -138,10 +168,10 @@ export default async function CategoryDetailsPage({ params, searchParams }: Deta
             </ul>
           ) : (
             <div className="category-detail-state">
-              <h3>{t(listings.length ? "emptyTraining" : "emptyCategory")}</h3>
-              <p>{t(listings.length ? "emptyTrainingDescription" : "emptyCategoryDescription")}</p>
-              <Link className="button button-outline" href={listings.length && selected ? allHref : routes.explore} scroll={!(listings.length && selected)}>
-                {listings.length && selected ? t("allSubcategories") : nav("explore")}
+              <h3>{t(courseCount ? "emptyTraining" : "emptyCategory")}</h3>
+              <p>{t(courseCount ? "emptyTrainingDescription" : "emptyCategoryDescription")}</p>
+              <Link className="button button-outline" href={courseCount && selected ? allHref : routes.explore} scroll={!(courseCount && selected)}>
+                {courseCount && selected ? t("allSubcategories") : nav("explore")}
               </Link>
             </div>
           )}
@@ -158,7 +188,7 @@ export default async function CategoryDetailsPage({ params, searchParams }: Deta
         <section className="category-detail-band" aria-labelledby="category-workshops-title">
           <div className="category-detail-heading">
             <h2 id="category-workshops-title">{t("workshops")}</h2>
-            {workshops.length > 0 && <p>{t("sampleWorkshops", { count: workshops.length })}</p>}
+            {workshopCount > 0 && <p>{t("sampleWorkshops", { count: workshopCount })}</p>}
           </div>
           {workshops.length ? (
             <ul className="workshop-list">

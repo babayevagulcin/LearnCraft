@@ -1,0 +1,23 @@
+.floating-controls {
+  --floating-gutter: 1.5rem;
+  --floating-clearance: 0rem;
+  position: fixed;
+  inset-inline-end: calc(var(--floating-gutter) + env(safe-area-inset-right, 0px));
+  inset-block-end: calc(var(--floating-gutter) + var(--floating-clearance) + env(safe-area-inset-bottom, 0px));
+  z-index: var(--layer-floating-control);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
+  pointer-events: none;
+}
+
+.floating-controls > .assistant-launcher { pointer-events: auto; }
+
+@media (max-width: 640px) {
+  .floating-controls { --floating-gutter: .875rem; }
+}
+
+@media (max-width: 979px) {
+  body:has(.course-mobile-bar) .floating-controls { --floating-clearance: 4.75rem; }
+}

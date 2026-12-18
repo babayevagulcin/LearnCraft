@@ -1,7 +1,110 @@
 {
+  "Assistant": {"open":"LearnCraft köməkçisini aç","close":"Köməkçini bağla","title":"LearnCraft köməkçisi","description":"LearnCraft və təlim axtarışı ilə bağlı kömək","welcome":"LearnCraft-da nə öyrənmək və ya etmək istəyirsən?","question":"Sualını yaz","send":"Sualı göndər","retry":"Yenidən cəhd et","loading":"Sualını yoxlayıram…","privacy":"Suallar Google Gemini-yə göndərilir. Şifrə və şəxsi məlumat daxil etmə.","noMatches":"Uyğun dərc edilmiş elan tapa bilmədim. Başqa sənət sahəsini yoxla və ya bütün təlimlərə bax.","free":"Pulsuz","prompts":{"catalog":"Dulusçuluq təlimi tap","registration":"Necə qeydiyyatdan keçə bilərəm?","instructor":"Necə təlimçi ola bilərəm?"},"answers":{"about":"LearnCraft Azərbaycanda yaradıcı təlimləri və praktiki seminarları kəşf etməyə kömək edir. Əyani və canlı onlayn təlimlərə baxa, elandan müraciət edə bilərsən.","registration":"E-poçt ünvanın və şifrənlə hesab yarat. Təsdiq məktubundakı keçidi aç, ünvanını təsdiqlə və hesabına daxil ol.","applications":"Hesabına daxil ol, elanı aç və müraciət düyməsini seç. Formanı doldur və əlaqə məlumatlarının yalnız qəbuldan sonra paylaşılmasına razılıq ver. Qərarı «Müraciətlərim» bölməsində izlə.","instructor":"Hesabına daxil ol və fərdi təlimçi və ya təlim mərkəzi kimi müraciət et. Təsdiqdən sonra elan yarada və dərc olunmazdan əvvəl yoxlamaya göndərə bilərsən.","catalog":"Açıq kataloqda uyğun elanlar bunlardır. Cari məlumat üçün elanı aç.","outside":"LearnCraft, hesablar, müraciətlər, təlimçi qeydiyyatı və açıq təlim elanları üzrə kömək edə bilərəm. Digər suallar üçün LearnCraft-la əlaqə saxla."},"links":{"about":"LearnCraft haqqında","registration":"Hesab yarat","applications":"Təlimlərə bax","instructor":"Təlimçi müraciəti","catalog":"Bütün təlimlərə bax","outside":"LearnCraft-la əlaqə"},"errors":{"invalid":"500 simvoldan çox olmayan sual yaz.","unavailable":"Köməkçi hazırda əlçatan deyil. Təlim kataloquna baxa bilərsən.","limited":"Köməkçi hazırda məşğuldur. Bir qədər sonra yenidən cəhd et.","failed":"Sorğunu tamamlamaq mümkün olmadı. Yenidən cəhd et."}},
+  "Admin": {
+    "title":"Administrator paneli","account":"Hesabım","loading":"Yüklənir…","deploymentPending":"Administrator paneli üçün verilənlər bazası yeniləməsi hələ tətbiq edilməyib.",
+    "tabs":{"overview":"İcmal","instructorApplications":"Təlimçi müraciətləri","listings":"Elanların yoxlanılması","users":"İstifadəçilər","instructors":"Təlimçilər","categories":"Kateqoriyalar","subcategories":"Alt kateqoriyalar","reports":"Şikayətlər","settings":"Platforma ayarları","history":"Əməliyyat tarixçəsi"},
+    "counts":{"users":"İstifadəçi hesabları","instructors":"Təsdiqlənmiş təlimçilər","instructorApplications":"Gözləyən təlimçi müraciətləri","listings":"Dərc edilmiş elanlar","pendingListings":"Yoxlamada olan elanlar","applications":"Təlim müraciətləri","reports":"Aktiv şikayətlər","categories":"Kateqoriyalar"},
+    "states":{"pending":"Gözləmədə","approved":"Təsdiqlənib","rejected":"Rədd edilib","draft":"Qaralama","in_review":"Yoxlamadadır","published":"Dərc edilib","archived":"Arxivdə","learner":"Öyrənən","instructor":"Təlimçi","moderator":"Moderator","admin":"Administrator","open":"Açıq","reviewing":"Baxılır","resolved":"Həll edilib","dismissed":"Bağlanıb","instructors":"Təlimçi profilləri","instructor_applications":"Təlimçi müraciətləri","listings":"Elanlar","reports":"Şikayətlər","users":"İstifadəçilər","categories":"Kateqoriyalar","subcategories":"Alt kateqoriyalar","platform_settings":"Platforma ayarları","course":"Təlim","workshop":"Seminar","individual":"Fərdi təlimçi","center":"Təlim mərkəzi"},
+    "result":{"saved":"Dəyişikliklər yadda saxlanıldı.","invalid":"Məlumatları yoxlayın. Rədd və yekun şikayət qərarlarında səbəb vacibdir.","denied":"Bu əməliyyatı yerinə yetirmək icazəniz yoxdur.","changed":"Qeyd dəyişib. Səhifəni təzələyib yenidən cəhd edin.","conflict":"Bu dəyişiklik mövcud qeydlə ziddiyyət yaradır.","failed":"Sorğu tamamlanmadı. Yenidən cəhd edin."},
+    "save":"Yadda saxla","add":"Qeyd əlavə et","edit":"Qeydi redaktə et","parent":"Əsas kateqoriya","choose":"Seçim edin","nameAz":"Azərbaycan dilində ad","nameEn":"İngilis dilində ad","slug":"URL adı","descriptionAz":"Azərbaycan dilində təsvir","descriptionEn":"İngilis dilində təsvir","showHome":"Ana səhifədə göstər",
+    "settingsHint":"Bu seçimlər yeni müraciətlərin göndərilməsini idarə edir.","trainingIntake":"Yeni təlim müraciətlərini qəbul et","instructorIntake":"Yeni təlimçi müraciətlərini qəbul et","search":"Axtarış","status":"Vəziyyət","all":"Hamısı","kind":"Növ","sort":"Sıralama","latest":"Ən yeni","oldest":"Ən köhnə","alphabetical":"Əlifba sırası","filter":"Filtrləri tətbiq et","clear":"Filtrləri təmizlə","matches":"{count, plural, one {# nəticə} other {# nəticə}}","empty":"Uyğun qeyd tapılmadı.",
+    "actor":"İcraçı","preview":"Elanın məzmununa bax","publishedPage":"İctimai elanı aç","decision":"Qərar","approve":"Təsdiqlə","reject":"Rədd et","feedback":"Yoxlama qeydi (rədd zamanı vacibdir)","review":"Qərarı yadda saxla","archive":"Dərc edilmiş elanı arxivlə","grantModerator":"Moderator rolu ver","revokeModerator":"Moderator rolunu ləğv et","suspend":"Təlimçini dayandır","restore":"Təlimçini bərpa et","resolution":"Həll qeydi (yekun qərarda vacibdir)","pagination":"Nəticə səhifələri","previous":"Əvvəlki səhifə","next":"Növbəti səhifə"
+  },
+  "Instructor": {
+    "removeImage":"Şəkli sil",
+    "dashboard":"Təlimçi paneli","apply":"Təlimçi olun","applyDescription":"Fərdi təlimçi və ya təlim mərkəzi kimi müraciət edin. Qərarı və rəyi buradan izləyə bilərsiniz.",
+    "individual":"Fərdi təlimçi","center":"Təlim mərkəzi","learnerAccount":"Öyrənən hesabı","publicProfile":"İctimai profilə bax","publicListings":"Dərc olunmuş təlimlər",
+    "tabs":{"overview":"İcmal","profile":"İctimai profil","listings":"Elanlar","applications":"Gələn müraciətlər","notifications":"Bildirişlər"},
+    "counts":{"published":"Dərc olunmuş elanlar","in_review":"Yoxlanılan elanlar","pending":"Gözləmədə olan müraciətlər","accepted":"Qəbul edilmiş iştirakçılar"},
+    "status":{"draft":"Qaralama","in_review":"Təsdiq gözləyir","published":"Təsdiqlənib","archived":"Arxivdə","rejected":"Rədd edilib","pending":"Gözləmədə","approved":"Təsdiqlənib"},
+    "empty":{"overview":"Hələ fəaliyyət yoxdur.","profile":"Hələ profil yoxdur.","listings":"Hələ elan yoxdur.","applications":"Hələ müraciət yoxdur.","notifications":"Hələ bildiriş yoxdur."},
+    "result":{"saved":"Dəyişikliklər yadda saxlanıldı.","submitted":"Yoxlamaya göndərildi.","invalid":"Məlumatları yoxlayıb yenidən cəhd edin.","unavailable":"Bu əməliyyata girişiniz yoxdur.","failed":"Sorğu tamamlanmadı. Yenidən cəhd edin.","duplicate":"Artıq yoxlamada olan müraciətiniz var.","capacity":"Bu elanda boş yer qalmayıb.","incomplete":"Göndərməzdən əvvəl Azərbaycan dilində mətn və seminar üçün gələcək tarixli seans əlavə edin.","imageInvalid":"5 MB-dək JPEG, PNG və ya WebP şəkli seçin və təsvir əlavə edin.","imageLimit":"Bu elanda artıq 12 şəkil var.","intakePaused":"Təlimçi müraciətlərinin qəbulu müvəqqəti dayandırılıb. Bir qədər sonra yenidən cəhd edin."},
+    "fields":{"kind":"Növ","name":"İctimai ad","statement":"Təcrübəniz və tədris etmək istədiyiniz mövzu haqqında yazın","category":"Kateqoriya","subcategory":"Alt kateqoriya","format":"Format","city":"Şəhər (əyani təlim üçün vacibdir)","venue":"Məkan","level":"Səviyyə","price":"Qiymət (AZN)","capacity":"İştirakçı sayı (istəyə bağlı)","weeks":"Təlimin müddəti (həftə)","languages":"Təlim dilləri","schedule":"Bakı vaxtı ilə cədvəl, hər sətirdə bir seans (YYYY-MM-DD HH:MM-HH:MM)","title":"Başlıq","summary":"Qısa məlumat","description":"Təsvir","outcomes":"Öyrənmə nəticələri, hər sətirdə bir nəticə","curriculum":"Proqram, hər sətirdə bir mövzu (Başlıq | Təsvir)","audience":"Kimlər üçündür","prerequisites":"İlkin tələblər","materials":"Materiallar","equipment":"Təmin olunan avadanlıq","image":"Elan şəkli","alt":"Şəklin Azərbaycan dilində təsviri"},
+    "course":"Təlim","workshop":"Seminar","liveOnline":"Canlı onlayn","inPerson":"Əyani","select":"Seçim edin","optional":"İstəyə bağlı","azRequired":"Azərbaycan dili (vacibdir)","enOptional":"İngilis dili (istəyə bağlı)","moreFields":"Təlim proqramı və materiallar","images":"Elan şəkilləri","upload":"Şəkil yüklə",
+    "working":"Zəhmət olmasa, gözləyin…","submitApplication":"Təlimçi müraciətini göndər","saveProfile":"İctimai profili yadda saxla","saveDraft":"Qaralamanı yadda saxla","create":"Elan yarat","preview":"Elana önbaxış","edit":"Qaralamanı redaktə et","backToListings":"Elanlara qayıt","submitReview":"Təsdiqə göndər","reopen":"Qaralamaya qaytar","archive":"Elanı arxivlə","revisionHint":"Təsdiqlənmiş elan qaralamaya qaytarıldıqda yenidən təsdiqlənənədək kataloqdan çıxarılır.","untitled":"Başlıqsız elan","privateContact":"Əlaqə məlumatları yalnız razılıq verilmiş müraciət qəbul edildikdən sonra görünür.","accept":"Qəbul et","reject":"Rədd et","newApplication":"Yeni təlim müraciəti","reviewNotice":"Yoxlamanın nəticəsi hazırdır.","open":"Aç"
+  },
+  "Learner": {
+    "accountLink": "Hesab",
+    "navigation": "Öyrənən paneli",
+    "tabs": { "profile": "Profil", "favorites": "Sevimlilər", "applications": "Müraciətlərim", "notifications": "Bildirişlər" },
+    "profile": {
+      "name": "Ad və soyad", "email": "Əlaqə üçün e-poçt", "phone": "Telefon nömrəsi (istəyə bağlı)", "save": "Profili yadda saxla",
+      "hint": "Əlaqə e-poçtunuz giriş ünvanınızdan fərqli ola bilər. Təlimçi əlaqə məlumatlarınızı yalnız razılıq verdiyiniz müraciəti qəbul etdikdən sonra görə bilər."
+    },
+    "favorite": { "saved": "Sevimlilərə əlavə edildi.", "removed": "Sevimlilərdən silindi.", "failed": "Sevimliləri yeniləmək mümkün olmadı. Yenidən cəhd edin." },
+    "application": {
+      "closed": "Müraciət qəbulu bağlıdır", "loading": "Müraciət məlumatları yüklənir…", "submit": "Müraciəti göndər",
+      "pending": "Müraciət göndərilir…", "submitted": "Müraciət göndərildi. Vəziyyətini «Müraciətlərim» bölməsində izləyə bilərsiniz.",
+      "duplicate": "Bu təlim üçün artıq müraciət etmisiniz.", "unavailable": "Bu elan üzrə müraciət qəbulu bağlanıb.",
+      "failed": "Sorğunu tamamlamaq mümkün olmadı. Yenidən cəhd edin.",
+      "note": "Əlaqə məlumatlarınızı təsdiqləyin. Məlumatlar profilinizdə saxlanılır və yalnız müraciətiniz qəbul edilərsə təlimçi ilə paylaşılır."
+    },
+    "status": { "pending": "Gözləmədə", "accepted": "Qəbul edilib", "rejected": "Rədd edilib", "withdrawn": "Geri götürülüb" },
+    "notice": { "application_status": "Müraciətin vəziyyəti dəyişib.", "listing_review": "Elanın yoxlanış vəziyyəti yenilənib.", "instructor_review": "Təlimçi müraciətinin yoxlanış vəziyyəti yenilənib.", "application_received": "Yeni təlim müraciəti daxil olub." },
+    "empty": { "profile": "Profil məlumatları yoxdur.", "favorites": "Hələ heç bir təlimi sevimlilərə əlavə etməmisiniz.", "applications": "Hələ heç bir təlimə müraciət etməmisiniz.", "notifications": "Bildirişiniz yoxdur." },
+    "feedback": { "success": "Dəyişikliklər yadda saxlanıldı.", "failed": "Dəyişiklikləri saxlamaq mümkün olmadı. Yenidən cəhd edin.", "invalid": "Daxil etdiyiniz məlumatları yoxlayın.", "expired": "Sessiyanızın vaxtı bitib.", "changed": "Müraciətin vəziyyəti artıq dəyişib." },
+    "loading": "Yüklənir…", "loadFailed": "Bölməni yükləmək mümkün olmadı. Yenidən cəhd etmək üçün səhifəni təzələyin.",
+    "unavailable": "Bu əməliyyat hazırda əlçatan deyil.", "listingUnavailable": "Elan əlçatan deyil",
+    "working": "Zəhmət olmasa, gözləyin…", "read": "Oxunub", "unread": "Oxunmayıb", "markRead": "Oxunmuş kimi qeyd et", "withdraw": "Müraciəti geri götür",
+    "pagination": "Hesab səhifələri", "previous": "Əvvəlki səhifə", "next": "Növbəti səhifə", "signIn": "Daxil ol"
+  },
+  "Auth": {
+    "pages": {
+      "signIn": { "title": "Daxil ol", "description": "LearnCraft hesabınıza daxil olun." },
+      "signUp": { "title": "Hesab yaradın", "description": "Yaradıcı təlimləri və seminarları kəşf etmək üçün LearnCraft-a qoşulun." },
+      "forgot": { "title": "Şifrənizi unutmusunuz?", "description": "Şifrəni yeniləmə keçidi almaq üçün e-poçt ünvanınızı daxil edin." },
+      "verify": { "title": "E-poçtunuzu təsdiqləyin", "description": "Göndərdiyimiz keçidlə e-poçtunuzu təsdiqləyin. Buradan yeni keçid istəyə bilərsiniz." },
+      "reset": { "title": "Yeni şifrə seçin", "description": "LearnCraft hesabınız üçün yeni şifrə seçin." }
+    },
+    "email": "E-poçt ünvanı",
+    "password": "Şifrə",
+    "confirmPassword": "Şifrəni təkrarlayın",
+    "passwordHint": "Ən azı 8 simvoldan istifadə edin.",
+    "working": "Zəhmət olmasa, gözləyin…",
+    "forgotLink": "Şifrənizi unutmusunuz?",
+    "signUpLink": "Hesab yaradın",
+    "signInLink": "Giriş səhifəsinə qayıdın",
+    "resendLink": "Yeni təsdiq keçidi istəyin",
+    "requestLink": "Yeni şifrə keçidi istəyin",
+    "actions": {
+      "signIn": "Daxil ol", "signUp": "Hesab yarat", "forgot": "Şifrə keçidini göndər",
+      "resend": "Təsdiq keçidini göndər", "verify": "E-poçtu təsdiqlə", "reset": "Şifrəni yenilə", "google": "Google ilə davam et"
+    },
+    "errors": {
+      "invalidEmail": "Etibarlı e-poçt ünvanı daxil edin.",
+      "requiredPassword": "Şifrənizi daxil edin.",
+      "weakPassword": "Ən azı 8 simvoldan ibarət güclü şifrə seçin. Yeni şifrəniz mövcud şifrənizdən fərqli olmalıdır.",
+      "passwordMismatch": "Şifrələr eyni deyil.",
+      "invalidCredentials": "E-poçt ünvanı və ya şifrə yanlışdır.",
+      "emailNotConfirmed": "Daxil olmaq üçün əvvəlcə e-poçtunuzu təsdiqləyin.",
+      "rateLimited": "Həddindən artıq cəhd etdiniz. Bir az gözləyib yenidən cəhd edin.",
+      "linkExpired": "Bu keçidin vaxtı bitib və ya artıq istifadə olunub. Yeni keçid istəyin.",
+      "emailBrowserMismatch": "E-poçtdakı keçidi onu istədiyiniz brauzerdə açın. E-poçt ünvanınızı təsdiqləyirdinizsə, artıq daxil ola bilərsiniz.",
+      "unavailable": "Bu giriş üsulu hazırda əlçatan deyil.",
+      "requestFailed": "Sorğunuzu tamamlaya bilmədik. Yenidən cəhd edin."
+    },
+    "notices": {
+      "checkEmail": "Bu ünvana təsdiq keçidi göndərilə bilirsə, gələnlər və spam qovluqlarını yoxlayın.",
+      "recoverySent": "Bu ünvana aid hesab varsa, keçidi gələnlər və spam qovluqlarında axtarın.",
+      "passwordUpdated": "Şifrəniz yeniləndi. Yeni şifrənizlə daxil olun.",
+      "emailVerified": "E-poçt ünvanınız təsdiqləndi.",
+      "signedOut": "Hesabınızdan çıxdınız.",
+      "callbackFailed": "Google ilə girişi tamamlaya bilmədik. Yenidən cəhd edin.",
+      "linkExpired": "Keçid yoxdur və ya etibarsızdır. Yeni e-poçt keçidi istəyin.",
+      "accessDenied": "Bu bölmə təsdiqlənmiş təlimçilər üçün əlçatandır.",
+      "signOutFailed": "Hesabdan çıxışı tamamlaya bilmədik. Yenidən cəhd edin."
+    },
+    "account": {
+      "title": "Hesabınız", "roles": "Hesab rolları", "instructorLink": "Təlimçi girişi",
+      "approved": "Təlimçi profiliniz təsdiqlənib.", "explore": "Təlimləri kəşf et", "signOut": "Hesabdan çıx",
+      "role": { "learner": "Öyrənən", "instructor": "Təlimçi", "moderator": "Moderator", "admin": "Administrator" }
+    }
+  },
   "Site": {
+    "demoTitle": "Sınaq demosu",
+    "demoNotice": "Sınaq demosu · Nümunə elanlar yalnız təqdimat üçündür.",
     "title": "LearnCraft — Azərbaycanda yaradıcılıq təlimləri",
-    "description": "Azərbaycanda yaradıcılıq kursları və praktiki ustad dərsləri tap.",
+    "description": "Azərbaycanda yaradıcılıq kursları və praktiki seminarlar tap.",
     "skip": "Əsas məzmuna keç",
     "homeLink": "LearnCraft ana səhifəsi"
   },
@@ -10,7 +113,7 @@
     "home": "Ana səhifə",
     "explore": "Təlimlər",
     "categories": "Kateqoriyalar",
-    "workshops": "Ustad dərsləri",
+    "workshops": "Seminarlar",
     "about": "Haqqımızda",
     "signIn": "Daxil ol",
     "theme": "Rəng rejimini dəyiş",
@@ -23,7 +126,7 @@
   "Hero": {
     "eyebrow": "Kəşf et · Öyrən · Yarat",
     "headline": "Yaradıcılığını kəşf et, <emphasis>yeni sənətlər öyrən.</emphasis>",
-    "description": "Azərbaycanın peşəkar təlimçiləri və sənətkarları ilə yeni bacarıqlar qazan. Sənə uyğun kursları və praktiki ustad dərslərini kəşf et.",
+    "description": "Azərbaycanın peşəkar təlimçiləri və sənətkarları ilə yeni bacarıqlar qazan. Sənə uyğun kursları və praktiki seminarları kəşf et.",
     "search": "Hansı sənəti öyrənmək istəyirsən?",
     "cta": "Təlimləri kəşf et",
     "image": "Emalatxanada saxsı qabı dulus çarxında formalaşdıran sənətkar"
@@ -57,7 +160,7 @@
     "retry": "Yenidən cəhd et",
     "back": "Bütün kateqoriyalar",
     "sampleCourses": "{count, plural, =0 {Hələ nümunə təlim yoxdur} other {# nümunə təlim}}",
-    "sampleWorkshops": "{count, plural, =0 {Qarşıda nümunə ustad dərsi yoxdur} other {Qarşıda # nümunə ustad dərsi}}",
+    "sampleWorkshops": "{count, plural, =0 {Qarşıda nümunə seminar yoxdur} other {Qarşıda # nümunə seminar}}",
     "training": "Bu kateqoriyada təlimlər",
     "subcategoryNavigation": "Alt kateqoriya seç",
     "allSubcategories": "Bütün alt kateqoriyalar",
@@ -66,8 +169,8 @@
     "emptyTrainingDescription": "Bütün alt kateqoriyalara və ya ümumi təlim kataloquna bax.",
     "emptyCategory": "Hələ nümunə təlim yoxdur",
     "emptyCategoryDescription": "Bu kateqoriya üzrə kataloq genişlənənədək başqa yaradıcılıq sahələrinə baxa bilərsən.",
-    "workshops": "Qarşıdakı ustad dərsləri",
-    "emptyWorkshops": "Bu kateqoriya üzrə qarşıda nümunə ustad dərsi yoxdur.",
+    "workshops": "Qarşıdakı seminarlar",
+    "emptyWorkshops": "Bu kateqoriya üzrə qarşıda nümunə seminar yoxdur.",
     "instructors": "Bu kateqoriya üzrə təlimçilər",
     "emptyInstructors": "Bu kateqoriya üzrə hələ nümunə təlimçi profili yoxdur.",
     "related": "Oxşar yaradıcılıq sahələri",
@@ -270,18 +373,18 @@
   },
   "WorkshopEvents": {
     "heading": "Yarat, öyrən, təcrübə qazan",
-    "description": "Azərbaycanın sənətkarları ilə emalatxanada və ya canlı onlayn qısa, praktiki ustad dərslərinə qatıl.",
-    "metaTitle": "Yaradıcılıq üzrə ustad dərsləri — LearnCraft",
-    "metaDescription": "Azərbaycanda qarşıdakı yaradıcılıq ustad dərslərini tap. Tarixə, formata və sənət sahəsinə görə praktiki məşğələlərə bax.",
+    "description": "Azərbaycanın sənətkarları ilə emalatxanada və ya canlı onlayn qısa, praktiki seminarlara qatıl.",
+    "metaTitle": "Yaradıcılıq üzrə seminarlar — LearnCraft",
+    "metaDescription": "Azərbaycanda qarşıdakı yaradıcılıq seminarlarını tap. Tarixə, formata və sənət sahəsinə görə praktiki məşğələlərə bax.",
     "breadcrumb": "Səhifə yolu",
     "browseSchedule": "Təqvimə bax",
-    "featured": "Seçilmiş ustad dərsi",
-    "catalog": "Qarşıdakı ustad dərsləri",
-    "archive": "Keçmiş ustad dərsləri",
-    "backUpcoming": "Qarşıdakı ustad dərsləri",
+    "featured": "Seçilmiş seminar",
+    "catalog": "Qarşıdakı seminarlar",
+    "archive": "Keçmiş seminarlar",
+    "backUpcoming": "Qarşıdakı seminarlar",
     "sampleNote": "Nümunə proqram. Tarixlər və yer sayı önizləmə üçündür.",
     "timeZone": "Saatlar Bakı vaxtı ilə göstərilir",
-    "searchLabel": "Ustad dərslərini axtar",
+    "searchLabel": "Seminarları axtar",
     "searchPlaceholder": "Keramika, tikmə və ya təlimçinin adı",
     "search": "Axtar",
     "filters": "Filtrlər",
@@ -330,7 +433,7 @@
       "priceLow": "Qiymət: ucuzdan bahaya",
       "priceHigh": "Qiymət: bahadan ucuza"
     },
-    "count": "{count, number} ustad dərsi",
+    "count": "{count, number} seminar",
     "samplePlaces": "{count, number} nümunə boş yer",
     "durationMinutes": "{count, number} dəq.",
     "state": {
@@ -340,21 +443,21 @@
       "inProgress": "Davam edir",
       "completed": "Başa çatıb"
     },
-    "pagination": "Ustad dərsi nəticələrinin səhifələri",
+    "pagination": "Seminar nəticələrinin səhifələri",
     "previous": "Əvvəlki",
     "next": "Növbəti",
     "page": "Səhifə {page}",
-    "noResults": "Seçiminə uyğun ustad dərsi tapılmadı",
+    "noResults": "Seçiminə uyğun seminar tapılmadı",
     "noResultsDescription": "Başqa tarix, sənət sahəsi və ya məkan seç.",
-    "empty": "Bu seçimdə ustad dərsi yoxdur",
+    "empty": "Bu seçimdə seminar yoxdur",
     "emptyDescription": "Başqa tarixə bax və ya Təlimlər bölməsində praktiki kursları kəşf et.",
-    "loading": "Ustad dərsləri yüklənir…",
-    "errorTitle": "Ustad dərsləri yüklənmədi",
+    "loading": "Seminarlar yüklənir…",
+    "errorTitle": "Seminarlar yüklənmədi",
     "errorDescription": "Proqramı görmək üçün yenidən cəhd et.",
     "retry": "Yenidən cəhd et",
     "ctaTitle": "Paylaşmaq istədiyin sənət var?",
-    "ctaDescription": "İştirakçıları emalatxananda bir araya gətir və ya canlı onlayn ustad dərsi təşkil et.",
-    "ctaAction": "Ustad dərsi təşkil et",
+    "ctaDescription": "İştirakçıları emalatxananda bir araya gətir və ya canlı onlayn seminar təşkil et.",
+    "ctaAction": "Seminar təşkil et",
     "explore": "Təlimləri kəşf et",
     "events": {
       "inkSketchbook": {
@@ -387,14 +490,14 @@
       },
       "paperArchive": {
         "title": "Kağız qatlamaları",
-        "description": "Kağızı həcmli formalara qatlamaq üzrə başa çatmış nümunə ustad dərsi."
+        "description": "Kağızı həcmli formalara qatlamaq üzrə başa çatmış nümunə seminar."
       }
     }
   },
   "Workshops": {
-    "title": "Qarşıdakı ustad dərsləri",
+    "title": "Qarşıdakı seminarlar",
     "description": "Bir günortanı yeni sənəti birlikdə sınamağa ayır. Bu önizləmədəki elanlar və tarixlər nümunədir.",
-    "viewAll": "Bütün ustad dərsləri",
+    "viewAll": "Bütün seminarlar",
     "ceramicPainting": "Keramika qabını özün bəzə",
     "ceramicPaintingDescription": "Bişmiş keramika üzərində fırça ilə naxış çəkməyi sına və qabı öz dizaynınla tamamla.",
     "blockPrinting": "Kətan üzərində bitki naxışları",
@@ -404,7 +507,7 @@
   "Process": {
     "title": "Necə işləyir?",
     "discover": "Kəşf et",
-    "discoverDescription": "Sənət sahəsinə, təcrübə səviyyəsinə və məkana görə kursları və ustad dərslərini araşdır.",
+    "discoverDescription": "Sənət sahəsinə, təcrübə səviyyəsinə və məkana görə kursları və seminarları araşdır.",
     "apply": "Müraciət et",
     "applyDescription": "Sənə uyğun dərsi seç və təlimçiyə müraciət göndər.",
     "learn": "Öyrən və yarat",
@@ -418,11 +521,11 @@
   },
   "Teaching": {
     "title": "Sənətini başqalarına öyrət.",
-    "description": "İştirakçıları emalatxanana dəvət et və ya canlı onlayn dərs keç. Təcrübəni kurs və ya praktiki ustad dərsi ilə paylaş.",
+    "description": "İştirakçıları emalatxanana dəvət et və ya canlı onlayn dərs keç. Təcrübəni kurs və ya praktiki seminarla paylaş.",
     "cta": "Təlimini yerləşdir"
   },
   "Footer": {
-    "description": "Azərbaycanda yaradıcılıq təlimlərini və ustad dərslərini kəşf et.",
+    "description": "Azərbaycanda yaradıcılıq təlimlərini və seminarları kəşf et.",
     "navigation": "Alt hissə naviqasiyası",
     "copyright": "© {year} LearnCraft. Bütün hüquqlar qorunur."
   },
@@ -687,5 +790,70 @@
         "detailAlt": "Çap sınaqları üçün əl işi materialları"
       }
     }
+  },
+
+  "About": {
+    "title": "Yaradıcılığı birlikdə öyrənirik",
+    "metaTitle": "Haqqımızda — LearnCraft",
+    "description": "LearnCraft Azərbaycanda yaradıcı bacarıqlar öyrənmək istəyənləri öz sənətini paylaşan təlimçilərlə bir araya gətirir.",
+    "heroAlt": "Emalatxanada dulus çarxında saxsı qab formalaşdıran sənətkar",
+    "mission": {
+      "title": "Missiyamız",
+      "body": "Yaradıcılıq təlimlərini daha asan tapılan etmək və öyrənənlərə öz vaxtına, marağına və təcrübə səviyyəsinə uyğun seçim etməkdə kömək göstərmək."
+    },
+    "vision": {
+      "title": "Gələcəyə baxışımız",
+      "body": "Azərbaycanda yaradıcı bacarıqların nəsildən-nəslə ötürüldüyü, yeni ideyaların sınaqdan keçirildiyi və yerli təlimçilərin daha geniş auditoriyaya çatdığı bir mühit görmək istəyirik."
+    },
+    "how": {
+      "title": "LearnCraft necə işləyir?",
+      "discover": {
+        "title": "Təlimi kəşf et",
+        "body": "Maraqlandığın sənət sahəsinə, təcrübə səviyyəsinə və məkana görə kurs və ya seminar seç."
+      },
+      "apply": {
+        "title": "Müraciət et",
+        "body": "Təlimin proqramına, cədvəlinə və iştirak şərtlərinə bax. Sənə uyğun təlimi tapanda iştirak üçün müraciət et."
+      },
+      "create": {
+        "title": "Öyrən və yarat",
+        "body": "Emalatxanada və ya canlı onlayn görüşdə təlimçinin rəhbərliyi ilə yeni üsulları sına və öz işini yarat."
+      }
+    },
+    "peopleTitle": "Öyrənənlər və təlimçilər üçün",
+    "peopleAlt": "Bitki naxışını parça üzərinə köçürən sənətkarın əlləri",
+    "learner": {
+      "title": "Öyrənənlər üçün",
+      "body": "Rəsm, keramika, toxuculuq və başqa sənət sahələrində təlimləri bir yerdə müqayisə et. Cədvəl və formatı əvvəlcədən öyrən."
+    },
+    "instructor": {
+      "title": "Təlimçilər üçün",
+      "body": "Kursunun və ya seminarının proqramını, materiallarını və iştirak şərtlərini paylaş. Müraciət etmək istəyənlər təlimini asanlıqla tapa bilsin."
+    },
+    "explore": "Təlimləri kəşf et",
+    "workshops": "Seminarlara bax",
+    "teach": "Təlimçi kimi əlaqə saxla"
+  },
+  "Contact": {
+    "title": "Əlaqə",
+    "metaTitle": "Əlaqə — LearnCraft",
+    "description": "Təlim seçimi, müraciətlər və ya öz təlimini LearnCraft-da paylaşmaq barədə sualın var?",
+    "whatsapp": "WhatsApp-da yaz",
+    "message": "Salam, LearnCraft haqqında bir sualım var.",
+    "channelTitle": "LearnCraft-a yaz",
+    "channelDescription": "Mesaj WhatsApp-da hazır açılacaq. Göndərməzdən əvvəl sualını əlavə edə bilərsən.",
+    "email": "E-poçt",
+    "emailAction": "E-poçt göndər",
+    "about": "LearnCraft haqqında"
+  },
+
+  "CatalogRuntime": {
+    "errorTitle": "Kataloq yüklənmədi",
+    "errorDescription": "Bir qədər sonra yenidən cəhd et.",
+    "retry": "Yenidən cəhd et",
+    "loading": "Kataloq yüklənir…",
+    "empty": "Hazırda dərc olunmuş təlim və seminar yoxdur.",
+    "noSchedule": "Cədvəl hələ dərc edilməyib.",
+    "applyWorkshop": "Seminara müraciət et"
   }
 }

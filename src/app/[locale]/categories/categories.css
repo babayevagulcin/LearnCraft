@@ -187,9 +187,6 @@
 .directory-state-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .directory-error { padding-block: 3rem 5rem; }
 
-@media (hover: hover) and (pointer: fine) {
-  .directory-card:hover { border-color: var(--primary); }
-}
 
 @media (min-width: 640px) {
   .directory-featured, .directory-collection { grid-template-columns: repeat(2, minmax(0, 1fr)); }

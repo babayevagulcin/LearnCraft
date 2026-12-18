@@ -1,6 +1,4 @@
-import { useTranslations } from "next-intl";
-import { routes } from "@/config/routes";
-import { Link } from "@/i18n/navigation";
+import { AccountLink } from "./account-link";
 import { BrandLogo } from "./brand-logo";
 import { LanguageSwitch, ThemeToggle } from "./header-controls";
 import { HeaderScrollState } from "./header-scroll-state";
@@ -8,8 +6,6 @@ import { MobileNavigation } from "./mobile-navigation";
 import { PrimaryNavigation } from "./primary-navigation";
 
 export function SiteHeader() {
-  const t = useTranslations("Navigation");
-
   return (
     <>
       <HeaderScrollState />
@@ -20,9 +16,7 @@ export function SiteHeader() {
           <div className="header-controls">
             <ThemeToggle />
             <LanguageSwitch />
-            <Link className="button button-outline header-sign-in" href={routes.signIn}>
-              {t("signIn")}
-            </Link>
+            <AccountLink className="button button-outline header-sign-in" />
             <MobileNavigation />
           </div>
         </div>

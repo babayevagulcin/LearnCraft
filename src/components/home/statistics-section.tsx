@@ -5,7 +5,7 @@ import type { Statistic } from "@/data/demo-statistics";
 import { StatisticItem } from "./statistic-item";
 import "./statistics-section.css";
 
-export function StatisticsSection({ statistics, demo = false }: { statistics: readonly Statistic[]; demo?: boolean }) {
+export function StatisticsSection({ statistics, demo = false, exact = false }: { statistics: readonly Statistic[]; demo?: boolean; exact?: boolean }) {
   const t = useTranslations("Statistics");
   const locale = useLocale();
 
@@ -18,7 +18,7 @@ export function StatisticsSection({ statistics, demo = false }: { statistics: re
           <p>{t("description")}</p>
         </div>
         <AnimatedCounterGroup locale={locale} className="statistics-grid">
-          {statistics.map((statistic) => <StatisticItem key={statistic.id} statistic={statistic} />)}
+          {statistics.map((statistic) => <StatisticItem key={statistic.id} statistic={statistic} exact={exact} />)}
         </AnimatedCounterGroup>
       </ScrollReveal>
     </section>
