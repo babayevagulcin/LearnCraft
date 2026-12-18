@@ -2,6 +2,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { CategorySection } from "@/components/home/category-section";
+import { CraftMarquee } from "@/components/home/craft-marquee";
 import { FeaturedCourses } from "@/components/home/featured-courses";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
@@ -58,6 +59,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <div className="home-page">
       <Hero />
+      <CraftMarquee />
       {statisticsSection}
       {(!database || database.categories.length > 0) && <CategorySection items={database?.categories} />}
       {(!database || database.courses.length > 0) && <FeaturedCourses listings={database?.courses} />}

@@ -129,7 +129,16 @@
     "description": "Develop new skills with talented instructors and artisans across Azerbaijan. Discover creative courses and hands-on workshops.",
     "search": "What would you like to learn?",
     "cta": "Explore courses",
-    "image": "An artisan shaping a clay bowl on a pottery wheel in her studio"
+    "image": "An artisan shaping a clay bowl on a pottery wheel in her studio",
+    "paintingImage": "Painting materials and artwork in a studio",
+    "fiberImage": "Yarn and tools for working with textiles",
+    "carouselLabel": "Craft studio photographs",
+    "carouselRole": "carousel",
+    "pauseSlides": "Pause slideshow",
+    "playSlides": "Play slideshow",
+    "slideStatus": "Slide {slide, number} of {total, number}",
+    "pauseMarquee": "Pause scrolling craft names",
+    "resumeMarquee": "Resume scrolling craft names"
   },
   "Statistics": {
     "title": "Creativity in Numbers",

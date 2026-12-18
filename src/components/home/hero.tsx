@@ -2,8 +2,9 @@ import { ArrowRight, Search } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { routes } from "@/config/routes";
-import { heroDetailImage, heroImage } from "@/data/home";
+import { heroDetailImage } from "@/data/home";
 import { getPathname } from "@/i18n/navigation";
+import { HeroCarousel } from "./hero-carousel";
 
 export function Hero() {
   const t = useTranslations("Hero");
@@ -34,15 +35,7 @@ export function Hero() {
         </form>
       </div>
       <div className="hero-media motion-image-reveal">
-        <div className="hero-photo">
-          <Image
-            src={heroImage}
-            alt={t("image")}
-            fill
-            preload
-            sizes="(min-width: 1440px) 640px, (min-width: 901px) 47vw, (min-width: 560px) 83vw, 95vw"
-          />
-        </div>
+        <HeroCarousel />
         <div className="hero-detail-photo">
           <Image
             src={heroDetailImage}

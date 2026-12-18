@@ -65,6 +65,11 @@ export const featuredCourses = [
 ] as const satisfies readonly Course[];
 
 export const heroImage = "/images/studio.webp";
+export const heroSlides = [
+  { image: heroImage, description: "image" },
+  { image: "/images/painting.webp", description: "paintingImage" },
+  { image: "/images/fiber.webp", description: "fiberImage" },
+] as const;
 export const heroDetailImage = "/images/ceramics.webp";
 export const teachingImage = "/images/teaching-studio.webp";
 

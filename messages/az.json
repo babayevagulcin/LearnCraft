@@ -129,7 +129,16 @@
     "description": "Azərbaycanın peşəkar təlimçiləri və sənətkarları ilə yeni bacarıqlar qazan. Sənə uyğun kursları və praktiki seminarları kəşf et.",
     "search": "Hansı sənəti öyrənmək istəyirsən?",
     "cta": "Təlimləri kəşf et",
-    "image": "Emalatxanada saxsı qabı dulus çarxında formalaşdıran sənətkar"
+    "image": "Emalatxanada saxsı qabı dulus çarxında formalaşdıran sənətkar",
+    "paintingImage": "Emalatxanada rəsm ləvazimatları və rəsmlər",
+    "fiberImage": "Toxuculuq üçün saplar və alətlər",
+    "carouselLabel": "Sənət emalatxanalarının fotoşəkilləri",
+    "carouselRole": "karusel",
+    "pauseSlides": "Slayd nümayişini dayandır",
+    "playSlides": "Slayd nümayişini davam etdir",
+    "slideStatus": "Slayd {slide, number} / {total, number}",
+    "pauseMarquee": "Sənət adlarının hərəkətini dayandır",
+    "resumeMarquee": "Sənət adlarının hərəkətini davam etdir"
   },
   "Statistics": {
     "title": "Yaradıcılıq rəqəmlərlə",
