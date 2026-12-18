@@ -1,7 +1,7 @@
 import { assistantLimit, assistantTopics, type AssistantReply, type AssistantTopic } from "./contracts";
 import { createCatalogRepository, type CatalogFilters } from "@/lib/supabase/catalog";
 import { createPublicSupabaseClient } from "@/lib/supabase/client";
-import { hostedDevelopmentConfig } from "@/lib/supabase/development-target";
+import { hostedDevelopmentConfig, presentationDemoEnabled } from "@/lib/supabase/development-target";
 
 const maxBodyBytes = 8192;
 const assistantModel = "gemini-3.5-flash-lite";
@@ -86,9 +86,9 @@ export function parseAssistantPlan(value: unknown, categories: readonly string[]
 }
 
 export function assistantConfig() {
-  if (process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production"
+  if (!presentationDemoEnabled() && (process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production"
     || process.env.LEARNCRAFT_HOSTED_DEV_CATALOG !== "1"
-    || process.env.LEARNCRAFT_HOSTED_DEV_PROJECT_REF !== "slvqwmvtxwijsrumjyfz") return null;
+    || process.env.LEARNCRAFT_HOSTED_DEV_PROJECT_REF !== "slvqwmvtxwijsrumjyfz")) return null;
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) return null;
   return { key, catalog: hostedDevelopmentConfig() };

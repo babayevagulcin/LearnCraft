@@ -68,7 +68,7 @@ export default async function LocaleLayout({
             <SiteFooter showPresentationNotice={demo} />
             <div className="floating-controls">
               <BackToTop />
-              {process.env.NODE_ENV !== "production" && <AssistantChat />}
+              {(demo || process.env.NODE_ENV !== "production") && <AssistantChat />}
             </div>
           </NextIntlClientProvider>
         </ThemeProvider>
